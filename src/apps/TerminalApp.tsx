@@ -145,7 +145,7 @@ export function TerminalApp({ desktop, window: win }: AppWindowProps) {
       // On mobile, start immediately in Lite Shell unless the user tapped Boot Alpine.
       if (kernelManager.getSnapshot().mobile && bootRequested === 0) {
         startLite(
-          'Mobile device detected — opened instant Lite Shell to save battery. Tap "Boot Alpine" above to wake full Linux 7.x Wasm.',
+          'Lite Shell (battery saver) · Tap Boot Alpine for Linux 7.x.',
         );
         return;
       }
@@ -239,7 +239,7 @@ export function TerminalApp({ desktop, window: win }: AppWindowProps) {
     liteRef.current?.dispose();
     term.reset();
     setMode('lite');
-    setNotice('Switched to instant Lite Shell. Click "Boot Alpine" anytime.');
+    setNotice('Switched to Lite Shell · Click Boot Alpine anytime.');
     liteRef.current = new LiteShellSession({
       term,
       onBootRequested: () => setBootRequested((n) => n + 1),
@@ -257,7 +257,6 @@ export function TerminalApp({ desktop, window: win }: AppWindowProps) {
       <div className="app-toolbar">
         {mode !== 'alpine' ? (
           <Button
-            primary
             disabled={
               kernel.status === 'booting' || kernel.status === 'unsupported'
             }
@@ -273,8 +272,8 @@ export function TerminalApp({ desktop, window: win }: AppWindowProps) {
         )}
         <Button onClick={() => termRef.current?.clear()}>Clear</Button>
         <span className="toolbar-divider" aria-hidden="true" />
-        <span className="terminal-try-label">Try:</span>
         <div className="terminal-quick-cmds">
+          <span className="terminal-try-label">Try:</span>
           {QUICK_COMMANDS.map((cmd) => (
             <button
               key={cmd}
@@ -306,7 +305,15 @@ export function TerminalApp({ desktop, window: win }: AppWindowProps) {
 
       {notice && (
         <div className="terminal-notice" role="status">
-          <span>{notice}</span>
+          <span className="terminal-notice-text">{notice}</span>
+          <button
+            type="button"
+            className="terminal-notice-close"
+            aria-label="Dismiss notice"
+            onClick={() => setNotice(null)}
+          >
+            ×
+          </button>
         </div>
       )}
 

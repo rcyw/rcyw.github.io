@@ -247,13 +247,14 @@ export function useDesktopGestures({
             contextMenu(desktopItems(ids), origin);
           }, 550)
         : undefined;
+    const dragThreshold = event.pointerType === 'touch' ? 14 : 6;
     const trash = props.icons.find((item) => item.isTrash);
     beginGesture(
       event,
       (point) => {
         const dx = point.x - origin.x,
           dy = point.y - origin.y;
-        if (Math.abs(dx) + Math.abs(dy) > 6) {
+        if (Math.abs(dx) + Math.abs(dy) > dragThreshold) {
           globalThis.clearTimeout(timer);
           dragged = true;
         }
@@ -291,7 +292,20 @@ export function useDesktopGestures({
           }));
         } else {
           if (!additive) setSelection([icon.id]);
-          if (event.pointerType === 'touch') releasedTouch.current = icon.id;
+          if (event.pointerType === 'touch') {
+            const now = Date.now();
+            if (
+              lastTouch.current?.id === icon.id &&
+              now - lastTouch.current.time < 600
+            ) {
+              lastTouch.current = null;
+              releasedTouch.current = null;
+              openIcon(icon);
+            } else {
+              lastTouch.current = { id: icon.id, time: now };
+              releasedTouch.current = icon.id;
+            }
+          }
         }
       },
     );
@@ -358,18 +372,10 @@ export function useDesktopGestures({
       openIcon(icon);
       return;
     }
-    if (releasedTouch.current !== icon.id) return;
-    releasedTouch.current = null;
-    // Finish the click on the icon before opening a window under the finger.
-    const now = Date.now();
-    if (
-      lastTouch.current?.id === icon.id &&
-      now - lastTouch.current.time < 450
-    ) {
-      lastTouch.current = null;
-      openIcon(icon);
-    } else {
-      lastTouch.current = { id: icon.id, time: now };
+    // Touch double-taps are already handled directly on pointerup to avoid
+    // dropped or delayed synthetic clicks on mobile browsers.
+    if (releasedTouch.current === icon.id) {
+      releasedTouch.current = null;
     }
   };
   const doubleClickIcon = (icon: DesktopIcon) => {

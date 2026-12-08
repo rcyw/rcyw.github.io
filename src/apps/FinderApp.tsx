@@ -1,4 +1,4 @@
-import { useEffect, useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import { Button, PixelIcon, StatusBar } from '../platinum';
 import type { AppWindowProps } from '../platinum';
 import {
@@ -24,6 +24,7 @@ export function FinderApp({ desktop, window: win }: AppWindowProps) {
   const [viewMode, setViewMode] = useState<'icons' | 'list'>('icons');
   const [showHidden, setShowHidden] = useState(false);
   const [selected, setSelected] = useState<string | null>(null);
+  const lastTouchTapRef = useRef<{ path: string; time: number } | null>(null);
 
   const safeCwd = homeFs.isDir(cwd) ? cwd : '/';
   const entries = homeFs.listEntries(safeCwd, showHidden);
@@ -37,11 +38,23 @@ export function FinderApp({ desktop, window: win }: AppWindowProps) {
   }, [desktop, safeCwd, win.id, win.title]);
 
   function openEntry(entry: HomeFsEntry) {
+    lastTouchTapRef.current = null;
     if (entry.isDir) {
       setCwd(entry.path);
       setSelected(null);
     } else {
       desktop.openApp('notes', { path: entry.path });
+    }
+  }
+
+  function handleEntryPointerUp(pointerType: string, entry: HomeFsEntry): void {
+    if (pointerType !== 'touch') return;
+    const now = Date.now();
+    const prev = lastTouchTapRef.current;
+    if (prev && prev.path === entry.path && now - prev.time < 600) {
+      openEntry(entry);
+    } else {
+      lastTouchTapRef.current = { path: entry.path, time: now };
     }
   }
 
@@ -166,6 +179,9 @@ export function FinderApp({ desktop, window: win }: AppWindowProps) {
                   key={entry.path}
                   className={`finder-entry ${isSelected ? 'selected' : ''}`}
                   onClick={() => setSelected(entry.path)}
+                  onPointerUp={(e) =>
+                    handleEntryPointerUp(e.pointerType, entry)
+                  }
                   onDoubleClick={() => openEntry(entry)}
                 >
                   <span className="finder-entry-name">
@@ -187,6 +203,7 @@ export function FinderApp({ desktop, window: win }: AppWindowProps) {
                 key={entry.path}
                 className={`finder-entry ${isSelected ? 'selected' : ''}`}
                 onClick={() => setSelected(entry.path)}
+                onPointerUp={(e) => handleEntryPointerUp(e.pointerType, entry)}
                 onDoubleClick={() => openEntry(entry)}
               >
                 <PixelIcon name={iconName} size={32} />

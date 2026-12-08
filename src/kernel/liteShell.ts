@@ -79,7 +79,7 @@ export class LiteShellSession {
       this.term,
       [
         '\x1b[1;36mWayne’s Computer — Lite Shell\x1b[0m',
-        'Type \x1b[1mhelp\x1b[0m, \x1b[1mneofetch\x1b[0m, \x1b[1mwayne\x1b[0m, or \x1b[1mboot\x1b[0m (to wake full Alpine Linux).',
+        'Type \x1b[1mhelp\x1b[0m, \x1b[1mneofetch\x1b[0m, \x1b[1mwayne\x1b[0m, or \x1b[1mboot\x1b[0m.',
         '',
       ].join('\n'),
     );

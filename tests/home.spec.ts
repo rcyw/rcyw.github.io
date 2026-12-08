@@ -155,3 +155,25 @@ test('opens About This Computer and displays credits dialog', async ({
   await expect(page.getByText('Open-Source Credits')).toBeVisible();
   await page.getByRole('button', { name: 'OK' }).click();
 });
+
+test('opens desktop icon by double-tap on touch and double-click on desktop', async ({
+  page,
+}, testInfo) => {
+  await page.goto('/');
+  await page
+    .getByRole('button', { name: 'Close Welcome — Wayne (@rcyw)' })
+    .click();
+
+  const hdIcon = page
+    .getByRole('group', { name: 'Desktop icons' })
+    .getByRole('button', { name: 'Wayne HD' });
+
+  if (testInfo.project.name === 'touch') {
+    await hdIcon.tap();
+    await hdIcon.tap();
+  } else {
+    await hdIcon.dblclick();
+  }
+
+  await expect(page.locator('.finder-path')).toHaveText('/home/wayne');
+});

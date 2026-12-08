@@ -42,7 +42,15 @@ export function DesktopCanvas({
       aria-label="Desktop icons"
       tabIndex={0}
       onFocusCapture={focusDesktop}
-      onBlurCapture={clearTouchTaps}
+      onBlurCapture={(event) => {
+        if (
+          event.relatedTarget &&
+          event.currentTarget.contains(event.relatedTarget as Node)
+        ) {
+          return;
+        }
+        clearTouchTaps();
+      }}
       onPointerDown={beginMarquee}
       onContextMenu={(event) => {
         if (event.target !== event.currentTarget) return;

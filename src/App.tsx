@@ -41,7 +41,6 @@ function TerminalWindow(props: AppWindowProps) {
 }
 import { homeFs } from './fs/homeFs';
 import { desktopBridge } from './kernel/desktopBridge';
-import { useKernelState } from './kernel/kernelManager';
 import {
   loadSavedLayout,
   preferencesStore,
@@ -55,7 +54,6 @@ const GITHUB_URL = 'https://github.com/rcyw';
 
 export function App() {
   const prefs = usePreferences();
-  const kernel = useKernelState();
   const desktopRef = useRef<DesktopAPI | null>(null);
   const [desktopKey, setDesktopKey] = useState(0);
   const [initialLayout, setInitialLayout] = useState<DesktopLayout | undefined>(
@@ -178,13 +176,6 @@ export function App() {
     [],
   );
 
-  const connectionStatus =
-    kernel.status === 'running'
-      ? 'connected'
-      : kernel.status === 'booting'
-        ? 'connecting'
-        : 'offline';
-
   const buildDesktopMenu = useCallback(
     (_ids: string[], desktop: DesktopAPI): MenuItem[] => [
       {
@@ -232,7 +223,6 @@ export function App() {
       controlStrip={prefs.controlStrip}
       controlStripApps={['welcome', 'finder', 'terminal']}
       iconSnap={prefs.iconSnap}
-      connectionStatus={connectionStatus}
       onReady={(desktop) => {
         desktopRef.current = desktop;
         desktopBridge.setDesktop(desktop);
