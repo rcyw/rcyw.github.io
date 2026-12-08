@@ -1,0 +1,111 @@
+.terminal-app {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  min-height: 0;
+  min-width: 0;
+}
+.terminal-try-label {
+  font-size: 10px;
+  color: #555;
+  font-family: var(--p9-body-font);
+  user-select: none;
+}
+.terminal-quick-cmds {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 4px;
+}
+.terminal-notice {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  flex-shrink: 0;
+  padding: 6px 9px;
+  border-bottom: 1px solid #999;
+  background: #fff6d8;
+  font-size: 11px;
+  line-height: 1.35;
+}
+.terminal-boot-panel {
+  flex-shrink: 0;
+  padding: 8px 10px;
+  background: #e4e4e4;
+  border-bottom: 1px solid #888;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+.terminal-boot-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  font-size: 11px;
+}
+.terminal-boot-log {
+  margin: 0;
+  padding: 5px 7px;
+  max-height: 64px;
+  overflow: auto;
+  background: #171b1a;
+  color: #a9d9b7;
+  font: 10px/1.4 var(--p9-mono);
+  border: 1px solid #262626;
+}
+.terminal-screen {
+  display: flex;
+  flex: 1 1 0;
+  min-width: 0;
+  min-height: 0;
+  padding: 7px 8px 4px;
+  overflow: hidden;
+  background: #141819;
+  border-top: 1px solid #777;
+  box-shadow:
+    inset 1px 1px #060808,
+    inset -1px -1px #2a3230;
+}
+.terminal-emulator {
+  flex: 1 1 0;
+  min-width: 0;
+  min-height: 0;
+}
+.terminal-app .xterm {
+  height: 100%;
+}
+.terminal-app .xterm-viewport {
+  scrollbar-color: #7c887f #1f2726;
+}
+.terminal-app .p9-status {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 10px;
+  flex-shrink: 0;
+}
+.terminal-status-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+.terminal-dot {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  border: 1px solid #262626;
+  background: #aaa;
+  flex-shrink: 0;
+}
+.terminal-dot.alpine {
+  background: #2f9e44;
+}
+.terminal-dot.booting {
+  background: #e89b1c;
+}
+.terminal-dot.lite {
+  background: #8e96a0;
+}

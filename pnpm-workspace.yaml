@@ -2,5 +2,6 @@ minimumReleaseAgeExclude:
   - '@playwright/test@1.64.1'
   - 'playwright@1.64.1'
   - 'playwright-core@1.64.1'
+  - unkernel@0.3.0-261207-8a09fc1
 onlyBuiltDependencies:
   - esbuild

@@ -1,0 +1,90 @@
+.settings-app {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  min-height: 0;
+  min-width: 0;
+}
+.settings-app > .app-pad {
+  overflow: auto;
+  flex: 1;
+}
+.panel-heading {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 12px;
+}
+.panel-heading p {
+  font-size: 11px;
+  color: #555;
+  margin: 3px 0 0;
+}
+.wallpaper-options {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(84px, 1fr));
+  gap: 9px;
+}
+.wallpaper-swatch {
+  min-width: 0;
+  border: 0;
+  padding: 3px;
+  background: transparent;
+  font: inherit;
+  font-size: 10px;
+  cursor: default;
+  text-align: center;
+}
+.wallpaper-swatch .swatch-preview {
+  display: block;
+  height: 48px;
+  width: 100%;
+  border: 1px solid #262626;
+  box-shadow:
+    inset 1px 1px #999,
+    1px 1px #fff;
+  margin-bottom: 5px;
+  background-color: #666699;
+}
+.wallpaper-swatch.lavender .swatch-preview {
+  background-color: #8585ae;
+  background-image: repeating-linear-gradient(
+    45deg,
+    transparent 0 6px,
+    #ffffff20 6px 7px
+  );
+}
+.wallpaper-swatch.grid .swatch-preview {
+  background-color: #828d9f;
+  background-image:
+    linear-gradient(#a8b2c5 1px, transparent 1px),
+    linear-gradient(90deg, #a8b2c5 1px, transparent 1px);
+  background-size: 8px 8px;
+}
+.wallpaper-swatch.solid .swatch-preview {
+  background-color: #666699;
+}
+.wallpaper-swatch.bondi .swatch-preview {
+  background-color: #467b87;
+  background-image: repeating-linear-gradient(
+    45deg,
+    transparent 0 6px,
+    #77b2bd38 6px 7px
+  );
+}
+.wallpaper-swatch.graphite .swatch-preview {
+  background-color: #6c727d;
+  background-image: repeating-linear-gradient(
+    135deg,
+    transparent 0 5px,
+    #959ca844 5px 6px
+  );
+}
+.wallpaper-swatch.chosen {
+  outline: 2px solid #333399;
+  outline-offset: 1px;
+}
+.settings-app .p9-checkbox {
+  display: flex;
+  margin-bottom: 8px;
+}

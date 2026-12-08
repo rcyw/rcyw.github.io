@@ -1,5 +1,6 @@
 node_modules/
 dist/
+public/distros/
 .cache/
 playwright-report/
 test-results/

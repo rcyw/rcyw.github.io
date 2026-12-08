@@ -1,0 +1,99 @@
+import { useState } from 'react';
+import { Button, Checkbox, PixelIcon, StatusBar } from '../platinum';
+import type { AppWindowProps } from '../platinum';
+import { desktopBridge } from '../kernel/desktopBridge';
+import {
+  preferencesStore,
+  usePreferences,
+  WALLPAPERS,
+  type WallpaperId,
+} from '../state/preferences';
+import './appearance.css';
+
+export function AppearanceApp({ desktop }: AppWindowProps) {
+  const prefs = usePreferences();
+  const [status, setStatus] = useState('Changes are saved to this browser.');
+
+  function pickWallpaper(wallpaper: WallpaperId) {
+    preferencesStore.update({ wallpaper });
+    setStatus(`Wallpaper set to ${wallpaper}.`);
+  }
+
+  async function handleFactoryReset() {
+    const res = await desktop.dialog({
+      title: 'Factory Reset Desktop',
+      message:
+        'Restore /home/wayne files, desktop wallpaper, and window layout to their original defaults?',
+      buttons: [
+        { label: 'Cancel', value: 'cancel', cancel: true },
+        { label: 'Reset Everything', value: 'reset', default: true },
+      ],
+    });
+    if (!res || res.button !== 'reset') return;
+    desktopBridge.factoryReset();
+    setStatus('Restored to factory defaults.');
+  }
+
+  return (
+    <div className="settings-app">
+      <div className="app-pad">
+        <div className="panel-heading">
+          <PixelIcon name="appearance" />
+          <div>
+            <strong>Desktop Appearance</strong>
+            <p>
+              Pick a classic Mac OS 9 pattern (or run{' '}
+              <code>wallpaper bondi</code> in Terminal).
+            </p>
+          </div>
+        </div>
+
+        <fieldset>
+          <legend>Desktop Pattern</legend>
+          <div className="wallpaper-options">
+            {WALLPAPERS.map((item) => (
+              <button
+                key={item.id}
+                aria-pressed={prefs.wallpaper === item.id}
+                className={`wallpaper-swatch ${item.id} ${prefs.wallpaper === item.id ? 'chosen' : ''}`}
+                onClick={() => pickWallpaper(item.id)}
+              >
+                <span className="swatch-preview" />
+                <span>{item.label}</span>
+              </button>
+            ))}
+          </div>
+        </fieldset>
+
+        <fieldset>
+          <legend>Desktop Options</legend>
+          <Checkbox
+            label="Snap icons to the grid"
+            checked={prefs.iconSnap}
+            onChange={(e) => {
+              preferencesStore.update({ iconSnap: e.target.checked });
+              setStatus('Icon grid preference saved.');
+            }}
+          />
+          <Checkbox
+            label="Expand the Control Strip"
+            checked={prefs.controlStrip}
+            onChange={(e) => {
+              preferencesStore.update({ controlStrip: e.target.checked });
+              setStatus('Control Strip preference saved.');
+            }}
+          />
+          <div className="app-actions">
+            <Button onClick={() => desktop.arrangeIcons()}>
+              Clean Up Desktop
+            </Button>
+            <Button onClick={() => void handleFactoryReset()}>
+              Factory Reset Desktop…
+            </Button>
+          </div>
+        </fieldset>
+      </div>
+      <StatusBar>{status}</StatusBar>
+    </div>
+  );
+}

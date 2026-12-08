@@ -3,50 +3,45 @@
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <title>Wayne · rcyw</title>
+    <title>Wayne · rcyw — Platinum 9 × Linux</title>
     <meta
       name="description"
-      content="Wayne builds open-source tools and infrastructure for people working with AI agents. Explore his projects and writing."
+      content="Wayne (@rcyw) builds open-source tools and infrastructure for people working with AI agents. Explore his Platinum 9 desktop with real Alpine Linux in WebAssembly."
     />
     <link rel="canonical" href="https://rcyw.github.io/" />
     <link rel="icon" href="/favicon.svg" />
-    <link rel="stylesheet" href="/src/home.css" />
   </head>
   <body>
-    <main>
-      <header>
-        <span class="handle">@rcyw</span
-        ><a href="https://github.com/rcyw" rel="me">GitHub</a>
-      </header>
-      <section class="intro" aria-labelledby="name">
-        <h1 id="name">Hi, I’m Wayne.</h1>
+    <div id="root"></div>
+    <noscript>
+      <main
+        style="
+          max-width: 44rem;
+          margin: 2rem auto;
+          padding: 0 1.25rem;
+          font-family: system-ui, sans-serif;
+          line-height: 1.6;
+        "
+      >
+        <h1>Hi, I’m Wayne (@rcyw).</h1>
         <p>
           I build open-source tools and infrastructure for people working with
-          AI agents.
+          AI agents. Enable JavaScript to boot my Platinum 9 desktop with Alpine
+          Linux in WebAssembly, or explore directly:
         </p>
-      </section>
-      <section aria-labelledby="projects">
-        <h2 id="projects">Projects</h2>
-        <a class="project" href="https://rcyw.github.io/desk/">
-          <div>
-            <h3>Wayne’s Desk</h3>
-            <p>
-              A web desktop for my writing, daily AI briefs, and notes on papers
-              and open-source projects.
-            </p>
-          </div>
-          <img src="/desk-lamp.png" width="678" height="220" alt="" />
-        </a>
-        <a class="project" href="https://github.com/cofy-x"
-          ><div>
-            <h3>cofy-x</h3>
-            <p>
-              Open-source tools and infrastructure for human–agent
-              collaboration.
-            </p>
-          </div></a
-        >
-      </section>
-    </main>
+        <ul>
+          <li>
+            <a href="https://rcyw.github.io/desk/">Wayne’s Desk</a> — writing,
+            daily AI briefs, and notes
+          </li>
+          <li>
+            <a href="https://github.com/cofy-x">cofy-x</a> — open-source tools
+            for human–agent collaboration
+          </li>
+          <li><a href="https://github.com/rcyw">GitHub (@rcyw)</a></li>
+        </ul>
+      </main>
+    </noscript>
+    <script type="module" src="/src/main.tsx"></script>
   </body>
 </html>
