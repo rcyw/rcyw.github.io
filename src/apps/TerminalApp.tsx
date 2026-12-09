@@ -248,6 +248,14 @@ export function TerminalApp({ desktop, window: win }: AppWindowProps) {
 
   async function handleReboot() {
     setNotice(null);
+    setMode('pending');
+    const prevPty = ptyRef.current;
+    ptyRef.current = null;
+    if (prevPty) {
+      await prevPty.close().catch(() => {});
+    }
+    termRef.current?.reset();
+    termRef.current?.writeln('\x1b[1;36mRebooting Alpine Linux…\x1b[0m');
     await kernelManager.reboot();
     setBootRequested((n) => n + 1);
   }
@@ -338,7 +346,9 @@ export function TerminalApp({ desktop, window: win }: AppWindowProps) {
         <span>
           {kernel.wispUrl
             ? `Wisp: ${kernel.wispUrl}`
-            : 'Offline sandbox (?wisp= optional)'}
+            : mode === 'alpine'
+              ? `${kernel.persistentDisk ? 'IDB disk · ' : ''}fetchRoutes (?wisp= optional)`
+              : 'Offline sandbox (?wisp= optional)'}
         </span>
       </StatusBar>
     </div>

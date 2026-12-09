@@ -2,6 +2,7 @@ import { useSyncExternalStore } from 'react';
 import type {
   BlockDevice,
   BootProgress,
+  FetchRoute,
   InstanceStats,
   KernelInstance,
   Pty,
@@ -28,11 +29,16 @@ export interface KernelState {
   bootMs: number | null;
   error: string | null;
   wispUrl: string | null;
+  persistentDisk: boolean;
+  persistentDiskNote: string;
+  crossOriginIsolated: boolean;
   stats: InstanceStats | null;
   bootLogs: string[];
 }
 
 const ALPINE_DISTRO_URL = '/distros/alpine.erofs';
+const DATA_DISK_NAME = 'wayne-alpine-data';
+const DATA_DISK_VERSION = 'v1';
 const MAX_BOOT_LOGS = 40;
 
 function detectMobileViewport(): boolean {
@@ -82,9 +88,27 @@ class KernelManager {
     bootMs: null,
     error: null,
     wispUrl: readWispParam(),
+    persistentDisk: false,
+    persistentDiskNote: 'IndexedDB overlay (mounts on boot)',
+    crossOriginIsolated: Boolean(globalThis.crossOriginIsolated),
     stats: null,
     bootLogs: [],
   };
+
+  constructor() {
+    if (typeof document !== 'undefined') {
+      document.addEventListener('visibilitychange', () => {
+        if (document.visibilityState === 'hidden') {
+          void this.syncDisk();
+        }
+      });
+    }
+    if (typeof window !== 'undefined') {
+      window.addEventListener('pagehide', () => {
+        void this.syncDisk();
+      });
+    }
+  }
 
   getSnapshot = (): KernelState => this.state;
 
@@ -104,6 +128,8 @@ class KernelManager {
         jitCompiled: s?.jit.compiled,
         cpus: s?.cpus,
         wisp: this.state.wispUrl,
+        persistentDisk: this.state.persistentDisk,
+        crossOriginIsolated: this.state.crossOriginIsolated,
       };
     }
     return {
@@ -113,6 +139,8 @@ class KernelManager {
           ? 'Lite Shell (browser lacks Wasm JSPI)'
           : 'Linux 7.x Wasm (sleeping — type `boot` to wake)',
       wisp: this.state.wispUrl,
+      persistentDisk: this.state.persistentDisk,
+      crossOriginIsolated: this.state.crossOriginIsolated,
     };
   };
 
@@ -170,11 +198,45 @@ class KernelManager {
     return this.boot();
   }
 
+  async syncDisk(): Promise<void> {
+    if (!this.vm || this.state.status !== 'running') return;
+    try {
+      await this.vm.sync();
+    } catch {
+      // Ignore sync errors during teardown.
+    }
+  }
+
+  async resetPersistentDisk(): Promise<void> {
+    await this.shutdown();
+    try {
+      const sdk = await loadUnkernel();
+      await sdk.resetDataDisk({
+        name: DATA_DISK_NAME,
+        version: DATA_DISK_VERSION,
+        backend: 'idb',
+      });
+      this.appendLog('[host] Cleared persistent IndexedDB overlay disk');
+      this.patch({
+        persistentDisk: false,
+        persistentDiskNote: 'IndexedDB overlay reset (re-seeds on boot)',
+      });
+    } catch (error) {
+      const msg = error instanceof Error ? error.message : String(error);
+      this.appendLog(`[host] Failed to reset data disk: ${msg}`);
+    }
+  }
+
   async shutdown(): Promise<void> {
     this.stopStatsPolling();
     const active = this.vm;
     this.vm = null;
     if (active) {
+      try {
+        await active.sync();
+      } catch {
+        // Ignore sync errors before shutdown.
+      }
       try {
         await active.stop({ code: 0, reason: 'user shutdown' });
       } catch {
@@ -268,15 +330,38 @@ class KernelManager {
     );
 
     const wispUrl = this.state.wispUrl;
-    const net = wispUrl ? sdk.wispBackend(wispUrl) : undefined;
-    if (wispUrl) {
-      this.appendLog(`[host] Networking enabled via Wisp proxy: ${wispUrl}`);
-    }
+    const routes: Record<string, FetchRoute> = {
+      'api.github.com': 'https://api.github.com',
+      'me.rcyw.fun': window.location.origin,
+    };
+    const net = sdk.fetchRoutes(
+      wispUrl ? sdk.wispBackend(wispUrl) : undefined,
+      routes,
+    );
+    this.appendLog(
+      wispUrl
+        ? `[host] Networking enabled: Wisp (${wispUrl}) + fetchRoutes (api.github.com, me.rcyw.fun)`
+        : '[host] Networking enabled: fetchRoutes (api.github.com, me.rcyw.fun)',
+    );
+
+    const hasIndexedDb = typeof indexedDB !== 'undefined';
 
     try {
       const bridgedFs = homeFs.createBridgedMemoryFs(sdk.MemoryFs);
       const vm = await sdk.createKernel({
         distro: alpineDisk ?? undefined,
+        disks: hasIndexedDb
+          ? [
+              {
+                kind: 'data',
+                template: 'bundled',
+                name: DATA_DISK_NAME,
+                version: DATA_DISK_VERSION,
+                backend: 'idb',
+                optional: true,
+              },
+            ]
+          : undefined,
         net,
         mounts: {
           [GUEST_HOME_ROOT]: bridgedFs,
@@ -288,6 +373,14 @@ class KernelManager {
 
       this.vm = vm;
       const bootMs = Math.round(performance.now() - startedAt);
+      const skippedData = vm.skippedDisks.length > 0;
+      const persistentDisk = hasIndexedDb && !skippedData;
+      const persistentDiskNote = persistentDisk
+        ? 'IndexedDB ext4 overlay (/data persisted across reloads)'
+        : skippedData
+          ? `RAM-only overlay (${vm.skippedDisks[0]?.reason ?? 'another tab owns disk'})`
+          : 'RAM-only overlay (IndexedDB unavailable)';
+      this.appendLog(`[host] Data disk: ${persistentDiskNote}`);
 
       let kernelVersion = 'Linux 7.x (Wasm)';
       try {
@@ -318,6 +411,9 @@ class KernelManager {
         kernelVersion,
         memoryMiB: vm.memoryMiB,
         bootMs,
+        persistentDisk,
+        persistentDiskNote,
+        crossOriginIsolated: Boolean(globalThis.crossOriginIsolated),
         progressLabel: `${distroName} running`,
         progressPct: 100,
         stats: vm.stats(),

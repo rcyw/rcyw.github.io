@@ -41,6 +41,7 @@ function TerminalWindow(props: AppWindowProps) {
 }
 import { homeFs } from './fs/homeFs';
 import { desktopBridge } from './kernel/desktopBridge';
+import { kernelManager } from './kernel/kernelManager';
 import {
   loadSavedLayout,
   preferencesStore,
@@ -48,7 +49,7 @@ import {
   usePreferences,
 } from './state/preferences';
 
-const DESK_URL = 'https://rcyw.github.io/desk/';
+const DESK_URL = 'https://me.rcyw.fun/desk/';
 const COFY_URL = 'https://github.com/cofy-x';
 const GITHUB_URL = 'https://github.com/rcyw';
 
@@ -61,6 +62,7 @@ export function App() {
   );
 
   const handleFactoryReset = useCallback(() => {
+    void kernelManager.resetPersistentDisk();
     homeFs.reset();
     preferencesStore.reset();
     setInitialLayout(undefined);

@@ -9,7 +9,7 @@ test('opens Platinum 9 desktop with Wayne intro and independent project links', 
   );
   await expect(
     page.getByRole('link', { name: /Wayne’s Desk/ }),
-  ).toHaveAttribute('href', 'https://rcyw.github.io/desk/');
+  ).toHaveAttribute('href', 'https://me.rcyw.fun/desk/');
   await expect(page.getByRole('link', { name: /cofy-x/ })).toHaveAttribute(
     'href',
     'https://github.com/cofy-x',
@@ -59,8 +59,8 @@ test('navigates Finder, edits files in SimpleText, and switches wallpaper', asyn
   await expect(
     page
       .locator('.md-preview')
-      .getByRole('link', { name: 'https://rcyw.github.io/desk/' }),
-  ).toHaveAttribute('href', 'https://rcyw.github.io/desk/');
+      .getByRole('link', { name: 'https://me.rcyw.fun/desk/' }),
+  ).toHaveAttribute('href', 'https://me.rcyw.fun/desk/');
 
   // Switch to Edit mode and back to Preview
   await page
@@ -68,7 +68,7 @@ test('navigates Finder, edits files in SimpleText, and switches wallpaper', asyn
     .getByRole('button', { name: 'Edit' })
     .click();
   await expect(page.locator('.notes-editor')).toContainText(
-    'https://rcyw.github.io/desk/',
+    'https://me.rcyw.fun/desk/',
   );
   await page
     .locator('.notes-app')
@@ -116,6 +116,8 @@ test('opens Terminal, runs host commands, and syncs /home/wayne live with Finder
     expect(statusText).toContain('Lite Shell');
   } else {
     expect(statusText).toContain('Alpine Linux');
+    expect(statusText).toContain('IDB disk');
+    expect(statusText).toContain('fetchRoutes');
   }
 
   // Trigger wallpaper host command from inside Terminal and verify desktop reacts!
@@ -131,6 +133,14 @@ test('opens Terminal, runs host commands, and syncs /home/wayne live with Finder
   );
   await page.keyboard.press('Enter');
 
+  // On desktop Alpine Linux, also verify real Linux TCP/IP fetchRoutes & persistent rootfs overlay across reboot.
+  if (testInfo.project.name !== 'touch') {
+    await page.keyboard.type(
+      'wget -qO /home/wayne/site-check.html http://me.rcyw.fun/ && grep -q "me.rcyw.fun" /home/wayne/site-check.html && echo "persisted-root" > /var/tmp/persist.txt && sync && echo "ready" > /home/wayne/persist-ready.txt',
+    );
+    await page.keyboard.press('Enter');
+  }
+
   await page
     .locator('.p9-control-strip')
     .getByRole('button', { name: 'Open Wayne HD' })
@@ -138,6 +148,46 @@ test('opens Terminal, runs host commands, and syncs /home/wayne live with Finder
   await expect(
     page.locator('.finder-app').getByRole('button', { name: 'hello-test.txt' }),
   ).toBeVisible({ timeout: 15_000 });
+
+  if (testInfo.project.name !== 'touch') {
+    await expect(
+      page
+        .locator('.finder-app')
+        .getByRole('button', { name: 'site-check.html' }),
+    ).toBeVisible({ timeout: 15_000 });
+    await expect(
+      page
+        .locator('.finder-app')
+        .getByRole('button', { name: 'persist-ready.txt' }),
+    ).toBeVisible({ timeout: 15_000 });
+
+    // Reboot Linux and confirm /var/tmp/persist.txt survived on the IndexedDB overlay disk.
+    await page
+      .locator('.p9-control-strip')
+      .getByRole('button', { name: 'Open Terminal' })
+      .click();
+    await page
+      .locator('.terminal-app')
+      .getByRole('button', { name: 'Reboot' })
+      .click();
+    await expect(wallpaperChip).toBeDisabled({ timeout: 5_000 });
+    await expect(wallpaperChip).toBeEnabled({ timeout: 30_000 });
+    await page.locator('.terminal-screen').click();
+    await page.keyboard.type(
+      'grep -q "persisted-root" /var/tmp/persist.txt && cp /var/tmp/persist.txt /home/wayne/after-reboot.txt',
+    );
+    await page.keyboard.press('Enter');
+
+    await page
+      .locator('.p9-control-strip')
+      .getByRole('button', { name: 'Open Wayne HD' })
+      .click();
+    await expect(
+      page
+        .locator('.finder-app')
+        .getByRole('button', { name: 'after-reboot.txt' }),
+    ).toBeVisible({ timeout: 15_000 });
+  }
 });
 
 test('opens About This Computer and displays credits dialog', async ({

@@ -1,8 +1,8 @@
 # Wayne’s homepage
 
-The personal homepage at [rcyw.github.io](https://rcyw.github.io/) — a classic Mac OS 9 Platinum desktop (adapted from `cofy-x/x-base`) powered by a real Linux 7.x WebAssembly kernel (`unkernel` + Alpine Linux 3.24), running 100% statically on GitHub Pages.
+The personal homepage at [me.rcyw.fun](https://me.rcyw.fun/) — a classic Mac OS 9 Platinum desktop powered by a real Linux 7.x WebAssembly kernel (`unkernel` + Alpine Linux 3.24), running 100% statically on GitHub Pages.
 
-- **Wayne’s Desk**: independently maintained at [rcyw.github.io/desk/](https://rcyw.github.io/desk/)
+- **Wayne’s Desk**: independently maintained at [me.rcyw.fun/desk/](https://me.rcyw.fun/desk/)
 - **cofy-x**: [github.com/cofy-x](https://github.com/cofy-x)
 - **Third-party licenses**: see [THIRD-PARTY.md](THIRD-PARTY.md)
 

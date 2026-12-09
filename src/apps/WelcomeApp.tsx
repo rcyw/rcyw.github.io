@@ -43,11 +43,11 @@ export function WelcomeApp({ desktop }: AppWindowProps) {
             Projects
           </h2>
           <div className="project-list">
-            <a className="project-row" href="https://rcyw.github.io/desk/">
+            <a className="project-row" href="https://me.rcyw.fun/desk/">
               <div className="project-row-text">
                 <strong>Wayne’s Desk</strong>
                 <p>Writing, daily AI briefs, and notes.</p>
-                <span className="project-url">rcyw.github.io/desk/ ↗</span>
+                <span className="project-url">me.rcyw.fun/desk/ ↗</span>
               </div>
               <img
                 className="project-thumb"

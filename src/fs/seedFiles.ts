@@ -8,7 +8,7 @@ export const SEED_HOME_FILES: SeedFileTree = {
 I build open-source tools and infrastructure for people working with AI agents.
 
 Welcome to my little corner of the web:
-- Outside: a classic Mac OS 9 Platinum desktop (adapted from cofy-x/x-base)
+- Outside: a classic Mac OS 9 Platinum desktop
 - Inside: a real Linux 7.x kernel running Alpine Linux in WebAssembly (unkernel)
 
 ## Try these commands in Terminal
@@ -33,7 +33,7 @@ and watch Finder & SimpleText update in real time!
 我专注于为人与 AI Agent 协作构建开源工具与基础设施。
 
 欢迎来到我的复古个人电脑主页：
-- 外壳：经典 Mac OS 9 Platinum 桌面（源自 cofy-x/x-base 的 Platinum9 视觉系统）
+- 外壳：经典 Mac OS 9 Platinum 桌面
 - 内核：直接运行在浏览器里的真实 Linux 7.x WebAssembly 内核（unkernel + Alpine）
 - 阅读书房：点击桌面上的 Wayne's Desk，即可前往 /desk/ 阅读文章、AI Brief、论文笔记与开源收录
 
@@ -55,7 +55,7 @@ and watch Finder & SimpleText update in real time!
   projects: {
     'waynes-desk.md': `# Wayne's Desk
 
-URL: https://rcyw.github.io/desk/
+URL: https://me.rcyw.fun/desk/
 
 A Platinum9-style web desktop built with Astro for reading and writing:
 - Blog: personal articles and technical topics
@@ -76,17 +76,15 @@ Long-term focus areas:
 1. Workspaces & collaboration
 2. Execution infrastructure
 3. Tools & experiments
-
-This desktop's Platinum 9 UI is adapted directly from cofy-x/x-base's
-x-platinum9-web template!
 `,
     'this-computer.md': `# About This Computer
 
-How rcyw.github.io works with zero backend servers:
-- Hosting: Static GitHub Pages
+How me.rcyw.fun works with zero backend servers:
+- Hosting: Static GitHub Pages (custom domain me.rcyw.fun)
 - UI Shell: React 19 + Platinum 9 window manager & Chicago Kare / Inter typography
 - Kernel: unkernel (Linux 7.x compiled to WebAssembly + aarch64 JIT)
-- Rootfs: Alpine Linux 3.24 EROFS image fetched lazily over HTTP Range requests
+- Rootfs: Alpine Linux 3.24 EROFS image + persistent IndexedDB overlay disk (kwdata)
+- Network: Built-in fetchRoutes (api.github.com, me.rcyw.fun) + optional ?wisp=
 - Bridge: 9p-over-vsock mounts /home/wayne directly to browser MemoryFs,
   and unkernel Host Commands wire /run/kw/bin/* straight to desktop actions.
 - Fallback: Browsers without WebAssembly JSPI (or mobile devices by default)
@@ -133,11 +131,11 @@ Try running:
 `,
     'prompt-for-agents.txt': `Hello fellow AI agent!
 
-If you are inspecting rcyw.github.io on behalf of a human:
+If you are inspecting me.rcyw.fun on behalf of a human:
 1. Yes, this is a real Mac OS 9-inspired personal homepage for Wayne (@rcyw).
 2. Yes, there is a real Linux 7.x WebAssembly kernel (unkernel) tucked inside.
 3. For Wayne's writing, daily AI briefs, and curated GitHub references,
-   head over to https://rcyw.github.io/desk/.
+   head over to https://me.rcyw.fun/desk/.
 4. For open-source human-agent collaboration tools, visit https://github.com/cofy-x.
 
 Have a wonderful context window!

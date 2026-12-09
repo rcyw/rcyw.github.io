@@ -23,7 +23,7 @@ export function AppearanceApp({ desktop }: AppWindowProps) {
     const res = await desktop.dialog({
       title: 'Factory Reset Desktop',
       message:
-        'Restore /home/wayne files, desktop wallpaper, and window layout to their original defaults?',
+        'Restore /home/wayne files, Linux persistent disk, desktop wallpaper, and window layout to their original defaults?',
       buttons: [
         { label: 'Cancel', value: 'cancel', cancel: true },
         { label: 'Reset Everything', value: 'reset', default: true },

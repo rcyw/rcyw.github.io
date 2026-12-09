@@ -15,6 +15,8 @@ export interface KernelRuntimeSummary {
   jitCompiled?: number;
   cpus?: number;
   wisp?: string | null;
+  persistentDisk?: boolean;
+  crossOriginIsolated?: boolean;
 }
 
 export interface CommandRunResult {
@@ -37,8 +39,8 @@ const KNOWN_APPS: Record<string, { appId: string; title?: string }> = {
 };
 
 const KNOWN_LINKS: Record<string, { label: string; url: string }> = {
-  desk: { label: "Wayne's Desk", url: 'https://rcyw.github.io/desk/' },
-  blog: { label: "Wayne's Desk", url: 'https://rcyw.github.io/desk/' },
+  desk: { label: "Wayne's Desk", url: 'https://me.rcyw.fun/desk/' },
+  blog: { label: "Wayne's Desk", url: 'https://me.rcyw.fun/desk/' },
   'cofy-x': { label: 'cofy-x', url: 'https://github.com/cofy-x' },
   cofy: { label: 'cofy-x', url: 'https://github.com/cofy-x' },
   github: { label: 'GitHub (@rcyw)', url: 'https://github.com/rcyw' },
@@ -82,11 +84,12 @@ function renderNeofetch(runtime: KernelRuntimeSummary): string {
     `\x1b[1mOS:\x1b[0m      ${runtime.mode === 'alpine' ? 'Alpine Linux 3.24 (on Platinum 9)' : 'Platinum 9 Web (Lite Shell)'}`,
     `\x1b[1mKernel:\x1b[0m  ${runtime.kernelLabel}`,
     `\x1b[1mShell:\x1b[0m   ${runtime.mode === 'alpine' ? 'ash / BusyBox + Host Commands' : 'Built-in JS Lite Shell'}`,
-    `\x1b[1mWM:\x1b[0m      Platinum 9 (x-base) · ${openCount} open window${openCount === 1 ? '' : 's'}`,
+    `\x1b[1mWM:\x1b[0m      Platinum 9 · ${openCount} open window${openCount === 1 ? '' : 's'}`,
     `\x1b[1mTheme:\x1b[0m   ${prefs.wallpaper} · Chicago Kare + Inter`,
     `\x1b[1mDisplay:\x1b[0m ${resolution}`,
     `\x1b[1mMemory:\x1b[0m  ${runtime.memoryMiB ? `${runtime.memoryMiB} MiB guest RAM` : 'Browser heap (kernel sleeping)'}`,
     `\x1b[1mHome:\x1b[0m    /home/wayne (${fsSummary.files} files, ${fsSummary.dirs} dirs)`,
+    `\x1b[1mStorage:\x1b[0m ${runtime.persistentDisk ? 'IndexedDB ext4 overlay (/data persisted)' : 'RAM overlay + localStorage /home/wayne'}`,
     `\x1b[1mUptime:\x1b[0m  ${formatUptime(runtime.uptimeMs)}`,
   ];
 
@@ -122,7 +125,7 @@ export async function runHostCommand(
           '  I build open-source tools and infrastructure for people working with AI agents.',
           '',
           '  \x1b[1mProjects & Links\x1b[0m',
-          '  - Wayne’s Desk  https://rcyw.github.io/desk/   (run: open desk)',
+          '  - Wayne’s Desk  https://me.rcyw.fun/desk/       (run: open desk)',
           '  - cofy-x        https://github.com/cofy-x      (run: open cofy-x)',
           '  - GitHub        https://github.com/rcyw        (run: open github)',
           '',

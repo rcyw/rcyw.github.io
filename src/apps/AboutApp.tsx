@@ -33,9 +33,8 @@ export function AboutApp({ desktop }: AppWindowProps) {
       message: (
         <div>
           <p style={{ marginTop: 0 }}>
-            <strong>Platinum 9 UI</strong>: adapted from cofy-x/x-base
-            (x-platinum9-web), inspired by Platinum9. Fonts: Chicago Kare (MIT)
-            and Inter (OFL 1.1).
+            <strong>Platinum 9 UI</strong>: inspired by Platinum9. Fonts:
+            Chicago Kare (MIT) and Inter (OFL 1.1).
           </p>
           <p style={{ marginBottom: 0 }}>
             <strong>unkernel</strong>: JavaScript SDK (MIT), Linux 7.x Wasm
@@ -81,7 +80,7 @@ export function AboutApp({ desktop }: AppWindowProps) {
 
         <dl className="info-list">
           <dt>Owner</dt>
-          <dd>Wayne (@rcyw) · rcyw.github.io</dd>
+          <dd>Wayne (@rcyw) · me.rcyw.fun</dd>
           <dt>Desktop UI</dt>
           <dd>Platinum 9 Web (React 19 · Chicago Kare + Inter)</dd>
           <dt>Linux Kernel</dt>
@@ -95,19 +94,21 @@ export function AboutApp({ desktop }: AppWindowProps) {
           <dt>Runtime Stats</dt>
           <dd>
             {stats
-              ? `Uptime ${formatUptime(stats.uptimeMs)} · ${stats.cpus} CPU · ${stats.switches.toLocaleString()} switches · boot ${kernel.bootMs ?? 0} ms`
-              : 'Open Terminal or click Boot Linux to inspect live counters'}
+              ? `Uptime ${formatUptime(stats.uptimeMs)} · ${stats.cpus} CPU${kernel.crossOriginIsolated ? ' · isolated' : ''} · ${stats.switches.toLocaleString()} switches · boot ${kernel.bootMs ?? 0} ms`
+              : kernel.crossOriginIsolated
+                ? 'Cross-origin isolated (SharedArrayBuffer ready) · click Boot Linux'
+                : 'Open Terminal or click Boot Linux to inspect live counters'}
           </dd>
-          <dt>Home Mount</dt>
+          <dt>Storage</dt>
           <dd>
-            /home/wayne ({fsSummary.files} files, {fsSummary.dirs} folders · 9p
-            over vsock)
+            /home/wayne ({fsSummary.files} files, {fsSummary.dirs} dirs · 9p) ·{' '}
+            {kernel.persistentDiskNote}
           </dd>
           <dt>Network</dt>
           <dd>
             {kernel.wispUrl
-              ? `Wisp proxy (${kernel.wispUrl})`
-              : 'Offline sandbox (host fetch for public data · ?wisp= supported)'}
+              ? `Wisp (${kernel.wispUrl}) + fetchRoutes`
+              : 'fetchRoutes (api.github.com, me.rcyw.fun) · ?wisp= ready'}
           </dd>
         </dl>
 
