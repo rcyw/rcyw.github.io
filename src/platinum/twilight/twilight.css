@@ -7,6 +7,12 @@
   background-color: #282969;
 }
 
+/* Keep the engraved stone in view on ultrawide desktops and above the
+   Control Strip in short landscape windows. */
+.p9-desktop > .p9-twilight {
+  --twilight-pan: max(0px, 50cqw - 100cqh, 560px - 100cqh);
+}
+
 .p9-desktop.is-mobile > .p9-twilight {
   --twilight-x: 0.08;
 }
@@ -17,7 +23,11 @@
   --plane-width: max(100cqw, calc(100cqh * 1672 / 941));
   --plane-height: max(100cqh, calc(100cqw * 941 / 1672));
   left: calc((100% - var(--plane-width)) * var(--twilight-x, 0.16));
-  top: calc((100% - var(--plane-height)) * var(--twilight-y, 0.56));
+  top: max(
+    100% - var(--plane-height),
+    (100% - var(--plane-height)) * var(--twilight-y, 0.56) -
+      var(--twilight-pan, 0px)
+  );
   width: var(--plane-width);
   height: var(--plane-height);
 }
@@ -28,8 +38,12 @@
   height: 100%;
 }
 
+.twilight-engraving,
 .twilight-sprite {
   position: absolute;
+}
+
+.twilight-sprite {
   overflow: hidden;
 }
 

@@ -52,6 +52,34 @@ const reflections = [
 const xPercent = (value: number) => (100 * value) / 1672 + '%';
 const yPercent = (value: number) => (100 * value) / 941 + '%';
 
+// The two curls in the lettering echo the tail just above the stone.
+const ju =
+  'M4 0h2v2H4z M4 4H6V11H5V12H4V13H1V12H0V10H1V11H3V10H4Z M8 4H10V8H12V7H13V4H15V10H13V9H12V10H9V9H8Z';
+
+function Engraving() {
+  return (
+    <svg
+      className="twilight-engraving"
+      viewBox="0 0 32 14"
+      style={{
+        left: xPercent(261),
+        top: yPercent(858),
+        width: xPercent(32),
+        height: yPercent(14),
+      }}
+    >
+      <title>juju</title>
+      {[1, 17].map((x) => (
+        <g key={x} transform={`translate(${x} 0)`}>
+          <path d={ju} transform="translate(-.5 1)" fill="#a77999" />
+          <path d={ju} fill="#18164b" />
+          <path d="M4 2h1v1H4z M1 13h2v1H1z M9 10h2v1H9z" fill="#d59393" />
+        </g>
+      ))}
+    </svg>
+  );
+}
+
 function renderLights(className: string, lights: readonly Light[]) {
   return lights.map(([x, y, width, period, phase]) => (
     <i
@@ -169,6 +197,7 @@ export function Twilight({ animate }: { animate: boolean }) {
           draggable={false}
           onLoad={(e) => setImage(e.currentTarget)}
         />
+        {image && <Engraving />}
         {moving && (
           <>
             {sprites.map((sprite) => (

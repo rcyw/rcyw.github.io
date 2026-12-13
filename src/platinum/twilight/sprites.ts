@@ -13,16 +13,16 @@ export interface Sprite {
 }
 
 // Resting joint positions in the painting and the angle each segment sweeps.
-// Rotating the links in sequence keeps the tail attached and its length constant.
+// Lift the middle of the tail as it uncurls to keep the engraving clear.
 const tail = [
   [257, 819, 0],
   [256.5, 829, -0.02],
-  [258, 836, -0.07],
-  [262, 842, -0.04],
-  [269, 847, 0.1],
-  [277, 849, 0.35],
-  [285, 847, 0.78],
-  [290, 842, 1.2],
+  [258, 836, -0.16],
+  [262, 842, -0.34],
+  [269, 847, -0.23],
+  [277, 849, 0.03],
+  [285, 847, 0.55],
+  [290, 842, 1.1],
   [290, 837, 1.51],
   [286, 833, 1.73],
   [283, 833, 1.94],

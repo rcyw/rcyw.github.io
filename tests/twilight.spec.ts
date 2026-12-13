@@ -4,6 +4,8 @@ test('Twilight animates local details and keeps the landscape still', async ({
   page,
   hasTouch,
 }) => {
+  // At native scale the crop excludes the tail shadow just above the lettering.
+  if (!hasTouch) await page.setViewportSize({ width: 1672, height: 941 });
   await page.emulateMedia({ reducedMotion: 'no-preference' });
   await page.goto('/');
   const scene = page.locator(
@@ -13,6 +15,9 @@ test('Twilight animates local details and keeps the landscape still', async ({
   await expect(page.locator('.p9-twilight.is-animated')).toHaveCount(1);
   await page.evaluate(() => document.fonts.ready);
   const picture = scene.locator('img');
+  const engraving = scene.locator('.twilight-engraving');
+  await expect(engraving).toBeInViewport({ ratio: 1 });
+  await expect(engraving.locator('title')).toHaveText('juju');
   const initial = await picture.boundingBox();
 
   // Sample the same two instants at any CPU speed, including on CI.
@@ -33,10 +38,12 @@ test('Twilight animates local details and keeps the landscape still', async ({
     );
   };
   const from = await pose(0);
+  const inscription = await engraving.screenshot();
   const to = await pose(2100);
   for (const [i, before] of from.entries()) {
     expect(before.equals(to[i])).toBe(false);
   }
+  expect(inscription.equals(await engraving.screenshot())).toBe(true);
   expect(await picture.boundingBox()).toEqual(initial);
   await page.emulateMedia({ reducedMotion: 'reduce' });
   await expect(
@@ -46,6 +53,8 @@ test('Twilight animates local details and keeps the landscape still', async ({
   expect(
     await scene.evaluate((el) => el.getAnimations({ subtree: true }).length),
   ).toBe(0);
+  if (!hasTouch) await page.setViewportSize({ width: 1720, height: 720 });
+  await expect(engraving).toBeInViewport({ ratio: 1 });
 });
 
 test('Appearance remembers the animation preference and respects Reduce Motion', async ({
@@ -79,6 +88,9 @@ test('Appearance remembers the animation preference and respects Reduce Motion',
   await expect(
     page.locator('.twilight-sprite, .twilight-reflection'),
   ).toHaveCount(0);
+  await expect(
+    page.locator('.p9-desktop > .p9-twilight .twilight-engraving'),
+  ).toBeVisible();
 
   await page
     .locator('.welcome-app')
