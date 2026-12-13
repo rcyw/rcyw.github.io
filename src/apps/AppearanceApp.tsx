@@ -1,6 +1,7 @@
 import { useState } from 'react';
 import { Button, Checkbox, PixelIcon, StatusBar } from '../platinum';
 import type { AppWindowProps } from '../platinum';
+import { useReducedMotion } from '../platinum/twilight/Twilight';
 import { desktopBridge } from '../kernel/desktopBridge';
 import {
   preferencesStore,
@@ -12,6 +13,7 @@ import './appearance.css';
 
 export function AppearanceApp({ desktop }: AppWindowProps) {
   const prefs = usePreferences();
+  const reducedMotion = useReducedMotion();
   const [status, setStatus] = useState('Changes are saved to this browser.');
 
   function pickWallpaper(wallpaper: WallpaperId) {
@@ -66,6 +68,24 @@ export function AppearanceApp({ desktop }: AppWindowProps) {
 
         <fieldset>
           <legend>Desktop Options</legend>
+          <Checkbox
+            label={
+              reducedMotion
+                ? 'Animate Twilight (Reduce Motion)'
+                : 'Animate Twilight'
+            }
+            checked={prefs.animateTwilight && !reducedMotion}
+            disabled={reducedMotion}
+            onChange={(e) => {
+              const animateTwilight = e.target.checked;
+              preferencesStore.update({ animateTwilight });
+              setStatus(
+                animateTwilight
+                  ? 'Twilight animation enabled.'
+                  : 'Twilight animation turned off.',
+              );
+            }}
+          />
           <Checkbox
             label="Snap icons to the grid"
             checked={prefs.iconSnap}

@@ -116,7 +116,7 @@ export function App() {
         id: 'appearance',
         title: 'Appearance',
         icon: 'appearance',
-        defaultSize: { width: 470, height: 462 },
+        defaultSize: { width: 470, height: 490 },
         minSize: { width: 320, height: 320 },
         windowKey: () => 'appearance',
         component: AppearanceApp,
@@ -223,6 +223,7 @@ export function App() {
       initialLayout={initialLayout}
       initialWindows={[{ appId: 'welcome' }]}
       wallpaper={prefs.wallpaper}
+      animateTwilight={prefs.animateTwilight}
       controlStrip={prefs.controlStrip}
       controlStripApps={['welcome', 'finder', 'terminal']}
       iconSnap={prefs.iconSnap}

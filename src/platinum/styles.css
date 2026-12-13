@@ -149,43 +149,6 @@ a {
   isolation: isolate;
   background-color: #7777a3;
 }
-.p9-wallpaper-twilight {
-  background: #282969 url('/twilight.webp') 16% 56% / cover no-repeat;
-}
-.p9-wallpaper-twilight.is-mobile {
-  background-position-x: 8%;
-}
-@media (prefers-reduced-motion: no-preference) {
-  .p9-wallpaper-twilight .p9-desktop-canvas::before,
-  .p9-wallpaper-twilight .p9-sky::before {
-    content: '';
-    position: absolute;
-    top: 8%;
-    left: 65%;
-    width: clamp(30px, 6vw, 96px);
-    height: 2px;
-    pointer-events: none;
-    transform-origin: left;
-    opacity: 0;
-    background: linear-gradient(to right, #fffad4 4%, #d2dcff 5%, transparent);
-    animation: p9-shooting-star 17s linear 2s infinite;
-  }
-  @keyframes p9-shooting-star {
-    0% {
-      opacity: 0;
-      transform: rotate(-22deg) scaleX(0.1);
-    }
-    2% {
-      opacity: 1;
-      transform: rotate(-22deg) translateX(-100%);
-    }
-    6%,
-    100% {
-      opacity: 0;
-      transform: rotate(-22deg) translateX(-300%) scaleX(0.2);
-    }
-  }
-}
 @media (min-width: 900px) {
   .p9-desktop-icon > svg {
     width: 36px;

@@ -22,6 +22,7 @@ export const WALLPAPERS: readonly {
 
 export interface DesktopPreferences {
   wallpaper: WallpaperId;
+  animateTwilight: boolean;
   iconSnap: boolean;
   controlStrip: boolean;
 }
@@ -31,6 +32,7 @@ const LAYOUT_KEY = 'rcyw.platinum.layout.v1';
 
 export const DEFAULT_PREFERENCES: DesktopPreferences = {
   wallpaper: 'twilight',
+  animateTwilight: true,
   iconSnap: true,
   controlStrip: true,
 };
@@ -48,6 +50,10 @@ function loadPreferences(): DesktopPreferences {
       wallpaper: isWallpaperId(parsed.wallpaper)
         ? parsed.wallpaper
         : DEFAULT_PREFERENCES.wallpaper,
+      animateTwilight:
+        typeof parsed.animateTwilight === 'boolean'
+          ? parsed.animateTwilight
+          : DEFAULT_PREFERENCES.animateTwilight,
       iconSnap:
         typeof parsed.iconSnap === 'boolean'
           ? parsed.iconSnap

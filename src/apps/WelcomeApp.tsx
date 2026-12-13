@@ -2,10 +2,13 @@ import { Button, PixelIcon } from '../platinum';
 import type { AppWindowProps } from '../platinum';
 import { useKernelState } from '../kernel/kernelManager';
 import deskLamp from '../platinum/desk-lamp.svg';
+import { Twilight } from '../platinum/twilight/Twilight';
+import { usePreferences } from '../state/preferences';
 import './welcome.css';
 
 export function WelcomeApp({ desktop }: AppWindowProps) {
   const kernel = useKernelState();
+  const { wallpaper, animateTwilight } = usePreferences();
 
   const statusText =
     kernel.status === 'running'
@@ -21,7 +24,11 @@ export function WelcomeApp({ desktop }: AppWindowProps) {
   return (
     <div className="welcome-app">
       <div className="welcome-body">
-        <div className="welcome-picture p9-sky" aria-hidden="true" />
+        {wallpaper === 'twilight' && (
+          <div className="welcome-picture" aria-hidden="true">
+            <Twilight animate={animateTwilight} />
+          </div>
+        )}
         <header className="welcome-banner">
           <PixelIcon
             name="wayne-cat"

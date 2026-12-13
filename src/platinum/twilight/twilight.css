@@ -1,0 +1,169 @@
+.p9-twilight {
+  position: absolute;
+  inset: 0;
+  container-type: size;
+  overflow: hidden;
+  pointer-events: none;
+  background-color: #282969;
+}
+
+.p9-desktop.is-mobile > .p9-twilight {
+  --twilight-x: 0.08;
+}
+
+/* One cover crop for the painting and every native-pixel detail. */
+.p9-twilight-plane {
+  position: absolute;
+  --plane-width: max(100cqw, calc(100cqh * 1672 / 941));
+  --plane-height: max(100cqh, calc(100cqw * 941 / 1672));
+  left: calc((100% - var(--plane-width)) * var(--twilight-x, 0.16));
+  top: calc((100% - var(--plane-height)) * var(--twilight-y, 0.56));
+  width: var(--plane-width);
+  height: var(--plane-height);
+}
+
+.p9-twilight-plane > img {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+.twilight-sprite {
+  position: absolute;
+  overflow: hidden;
+}
+
+.twilight-sprite canvas {
+  display: block;
+  width: 100%;
+}
+
+.twilight-reflection {
+  position: absolute;
+  height: max(1px, calc(100% * 2 / 941));
+  background: linear-gradient(
+    to right,
+    #ffb57980 20%,
+    #ffe4a2 20% 70%,
+    #ffbf8199 70%
+  );
+  animation: twilight-shimmer var(--period) ease-in-out var(--offset) infinite;
+}
+@keyframes twilight-shimmer {
+  0%,
+  16%,
+  34%,
+  100% {
+    opacity: 0;
+  }
+  24% {
+    opacity: 0.56;
+  }
+}
+
+.twilight-star {
+  position: absolute;
+  aspect-ratio: 1;
+  transform: translate(-50%, -50%);
+}
+
+.twilight-star::before,
+.twilight-star::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  animation: twilight-dim var(--period) ease-in-out var(--offset) infinite;
+}
+.twilight-star::before {
+  background: radial-gradient(closest-side, #1e2999 40%, transparent);
+}
+.twilight-star::after {
+  background: #fffbd9;
+  clip-path: polygon(
+    47% 0,
+    53% 0,
+    53% 35%,
+    61% 35%,
+    61% 44%,
+    100% 44%,
+    100% 56%,
+    61% 56%,
+    61% 65%,
+    53% 65%,
+    53% 100%,
+    47% 100%,
+    47% 65%,
+    39% 65%,
+    39% 56%,
+    0 56%,
+    0 44%,
+    39% 44%,
+    39% 35%,
+    47% 35%
+  );
+  animation-name: twilight-glint;
+}
+@keyframes twilight-dim {
+  0%,
+  100% {
+    opacity: 0.26;
+  }
+  28% {
+    opacity: 0.68;
+  }
+  54%,
+  71% {
+    opacity: 0;
+  }
+  88% {
+    opacity: 0.42;
+  }
+}
+@keyframes twilight-glint {
+  0%,
+  46%,
+  74%,
+  100% {
+    opacity: 0;
+    transform: scale(0.35);
+  }
+  59% {
+    opacity: 0.9;
+    transform: scale(1);
+  }
+  65% {
+    opacity: 0.4;
+    transform: scale(0.76);
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .p9-twilight.is-animated::after {
+    content: '';
+    position: absolute;
+    top: 8%;
+    left: 65%;
+    width: clamp(30px, 6vw, 96px);
+    height: 2px;
+    pointer-events: none;
+    transform-origin: left;
+    opacity: 0;
+    background: linear-gradient(to right, #fffad4 4%, #d2dcff 5%, transparent);
+    animation: p9-shooting-star 17s linear 2s infinite;
+  }
+  @keyframes p9-shooting-star {
+    0% {
+      opacity: 0;
+      transform: rotate(-22deg) scaleX(0.1);
+    }
+    2% {
+      opacity: 1;
+      transform: rotate(-22deg) translateX(-100%);
+    }
+    6%,
+    100% {
+      opacity: 0;
+      transform: rotate(-22deg) translateX(-300%) scaleX(0.2);
+    }
+  }
+}

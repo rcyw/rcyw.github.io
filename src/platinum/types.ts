@@ -144,6 +144,7 @@ export interface DesktopProps {
   onTrashIcons?: (ids: string[]) => void;
   onDesktopMenu?: (ids: string[], desktop: DesktopAPI) => MenuItem[];
   wallpaper?: 'twilight' | 'lavender' | 'grid' | 'solid' | 'bondi' | 'graphite';
+  animateTwilight?: boolean;
   controlStrip?: boolean;
   /** Ordered IDs of launchable apps to pin to the Control Strip. */
   controlStripApps?: readonly string[];

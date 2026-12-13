@@ -387,7 +387,8 @@
     flex: 1 0 0;
     position: relative;
     overflow: hidden;
-    background: url('/twilight.webp') 10% 45% / cover no-repeat;
+    --twilight-x: 0.1;
+    --twilight-y: 0.45;
   }
   .p9-wallpaper-twilight .welcome-banner {
     flex: none;

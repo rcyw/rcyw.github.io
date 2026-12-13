@@ -10,6 +10,7 @@ import { createDesktopContextMenu, createDesktopMenus } from './desktop/menus';
 import { useDesktopController } from './desktop/useDesktopController';
 import { useDesktopGestures } from './desktop/useDesktopGestures';
 import { useViewport } from './desktop/useViewport';
+import { Twilight } from './twilight/Twilight';
 
 export function Desktop(props: DesktopProps) {
   const menuBar = useRef<HTMLDivElement>(null);
@@ -100,6 +101,14 @@ export function Desktop(props: DesktopProps) {
         { '--p9-viewport-height': `${viewport.height}px` } as CSSProperties
       }
     >
+      {props.wallpaper === 'twilight' && (
+        <Twilight
+          animate={
+            !!props.animateTwilight &&
+            (!mobile || !activeWindow || activeWindow.shaded || overview)
+          }
+        />
+      )}
       <MenuBar
         elementRef={menuBar}
         groups={groups}

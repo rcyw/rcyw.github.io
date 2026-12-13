@@ -1,4 +1,5 @@
 .settings-app {
+  container: appearance / size;
   display: flex;
   flex-direction: column;
   height: 100%;
@@ -45,6 +46,9 @@
     1px 1px #fff;
   margin-bottom: 5px;
 }
+.swatch-preview.p9-wallpaper-twilight {
+  background: #282969 url('/twilight.webp') 16% 56% / cover no-repeat;
+}
 .wallpaper-swatch:hover .swatch-preview {
   border-color: #191949;
 }
@@ -55,4 +59,19 @@
 .settings-app .p9-checkbox {
   display: flex;
   margin-bottom: 8px;
+}
+@container appearance (height < 445px) or ((width < 400px) and (height < 490px)) {
+  .settings-app > .app-pad {
+    padding: 9px 12px;
+  }
+  .settings-app .panel-heading {
+    margin-bottom: 6px;
+  }
+  .settings-app fieldset {
+    margin-top: 6px;
+    padding-block: 7px;
+  }
+  .wallpaper-swatch .swatch-preview {
+    height: 40px;
+  }
 }
