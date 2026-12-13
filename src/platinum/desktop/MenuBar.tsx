@@ -8,7 +8,7 @@ interface MenuBarProps {
   elementRef: Ref<HTMLDivElement>;
   groups: MenuGroup[];
   applicationMenu: MenuGroup;
-  activeApp?: Pick<AppDefinition, 'title' | 'icon'>;
+  activeApp?: Pick<AppDefinition, 'title' | 'menuTitle' | 'icon'>;
   activeMenuId?: string;
   menuElementId?: string;
   overview: boolean;
@@ -137,7 +137,7 @@ export function MenuBar({
           onShowAllWindows();
         }}
       >
-        ▤
+        <PixelIcon name="windows" size={16} />
       </button>
       <span className="p9-clock" aria-label="Current time">
         {clock.toLocaleTimeString('en', {
@@ -155,7 +155,9 @@ export function MenuBar({
         {...menuButton(applicationMenu)}
       >
         <PixelIcon name={activeApp?.icon ?? 'desktop'} size={16} />
-        <span className="p9-application-name">{appTitle}</span>
+        <span className="p9-application-name">
+          {activeApp?.menuTitle ?? appTitle}
+        </span>
         <span className="p9-application-arrow" aria-hidden="true">
           ▾
         </span>

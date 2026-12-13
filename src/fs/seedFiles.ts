@@ -41,7 +41,7 @@ and watch Finder & SimpleText update in real time!
   neofetch                查看当前系统与实时内核信息
   wayne                   查看个人简介与常用入口
   cofy                    了解 cofy-x 开源组织方向
-  wallpaper bondi         在终端里实时切换桌面壁纸（lavender/grid/solid/bondi/graphite）
+  wallpaper bondi         在终端里实时切换桌面壁纸（运行 wallpaper ls 查看全部）
   alert "你好 OS 9"       从 Linux 命令行弹出经典 Mac 警告弹窗
   open desk               直接打开 Wayne's Desk
   win ls                  列出并操控当前桌面的窗口

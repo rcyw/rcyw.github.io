@@ -1,6 +1,7 @@
 import { Button, PixelIcon } from '../platinum';
 import type { AppWindowProps } from '../platinum';
 import { useKernelState } from '../kernel/kernelManager';
+import deskLamp from '../platinum/desk-lamp.svg';
 import './welcome.css';
 
 export function WelcomeApp({ desktop }: AppWindowProps) {
@@ -11,115 +12,111 @@ export function WelcomeApp({ desktop }: AppWindowProps) {
       ? `${kernel.distroName} running`
       : kernel.status === 'booting'
         ? kernel.progressLabel
-        : kernel.status === 'unsupported'
+        : kernel.status === 'error' ||
+            kernel.status === 'unsupported' ||
+            kernel.mobile
           ? 'Lite Shell ready'
-          : kernel.mobile
-            ? 'Lite Shell · Alpine ready'
-            : 'Alpine Linux ready';
+          : 'Alpine Linux ready';
 
   return (
     <div className="welcome-app">
-      <div className="welcome-banner">
-        <div className="pixel-stars" aria-hidden="true" />
-        <PixelIcon name="wayne-cat" size={64} className="welcome-cat-avatar" />
-        <div className="welcome-banner-copy">
-          <div className="welcome-banner-top">
+      <div className="welcome-body">
+        <div className="welcome-picture p9-sky" aria-hidden="true" />
+        <header className="welcome-banner">
+          <PixelIcon
+            name="wayne-cat"
+            size={80}
+            className="welcome-cat-avatar"
+          />
+          <div className="welcome-banner-copy">
             <h1>Hi, I’m Wayne.</h1>
+            <p>I build open-source tools for people working with AI agents.</p>
             <a
               className="welcome-handle-link"
               href="https://github.com/rcyw"
               rel="me"
             >
-              @rcyw · GitHub
+              @rcyw on GitHub{' '}
+              <span className="welcome-arrow" aria-hidden="true" />
             </a>
           </div>
-          <p>Open-source tools for people working with AI agents.</p>
+          <div className="welcome-planet" aria-hidden="true" />
+        </header>
+
+        <div className="welcome-content">
+          <section aria-labelledby="projects-heading">
+            <h2 className="welcome-section-title" id="projects-heading">
+              Projects
+            </h2>
+            <div className="project-list">
+              <a className="project-row" href="https://me.rcyw.fun/desk/">
+                <img
+                  className="project-thumb"
+                  src={deskLamp}
+                  width={40}
+                  height={40}
+                  alt=""
+                />
+                <div className="project-row-text">
+                  <strong>Wayne’s Desk</strong>
+                  <p>Essays, notes &amp; daily AI briefs.</p>
+                </div>
+                <span className="welcome-arrow" aria-hidden="true" />
+              </a>
+              <a className="project-row" href="https://github.com/cofy-x">
+                <PixelIcon name="cofy-x" size={40} />
+                <div className="project-row-text">
+                  <strong>cofy-x</strong>
+                  <p>Open-source tools for human–agent collaboration.</p>
+                </div>
+                <span className="welcome-arrow" aria-hidden="true" />
+              </a>
+            </div>
+          </section>
+
+          <fieldset className="welcome-group">
+            <legend>On This Computer</legend>
+            <div className="welcome-dock">
+              <button
+                className="welcome-dock-item"
+                onClick={() => desktop.openApp('terminal')}
+              >
+                <PixelIcon name="terminal" />
+                Terminal
+              </button>
+              <button
+                className="welcome-dock-item"
+                onClick={() => desktop.openApp('finder', { path: '/' })}
+              >
+                <PixelIcon name="disk" />
+                Wayne HD
+              </button>
+              <button
+                className="welcome-dock-item"
+                onClick={() => desktop.openApp('appearance')}
+              >
+                <PixelIcon name="appearance" />
+                Appearance
+              </button>
+              <button
+                className="welcome-dock-item"
+                aria-label="About This Computer"
+                onClick={() => desktop.openApp('about')}
+              >
+                <PixelIcon name="info" />
+                About
+              </button>
+            </div>
+          </fieldset>
         </div>
       </div>
 
-      <div className="welcome-body">
-        <section aria-labelledby="projects-heading">
-          <h2 className="welcome-section-title" id="projects-heading">
-            Projects
-          </h2>
-          <div className="project-list">
-            <a className="project-row" href="https://me.rcyw.fun/desk/">
-              <div className="project-row-text">
-                <strong>Wayne’s Desk</strong>
-                <p>Writing, daily AI briefs, and notes.</p>
-                <span className="project-url">me.rcyw.fun/desk/ ↗</span>
-              </div>
-              <img
-                className="project-thumb"
-                src="/desk-lamp.png"
-                width={678}
-                height={220}
-                alt="Desk lamp illustration for Wayne’s Desk"
-              />
-            </a>
-
-            <a className="project-row" href="https://github.com/cofy-x">
-              <div className="project-row-text">
-                <strong>cofy-x</strong>
-                <p>Open-source tools for human–agent collaboration.</p>
-                <span className="project-url">github.com/cofy-x ↗</span>
-              </div>
-              <span className="project-icon-badge" aria-hidden="true">
-                <PixelIcon name="cofy-x" size={44} />
-              </span>
-            </a>
-          </div>
-        </section>
-
-        <fieldset className="welcome-group">
-          <legend>On This Computer</legend>
-          <div className="welcome-dock">
-            <button
-              className="welcome-dock-item"
-              onClick={() => desktop.openApp('terminal')}
-            >
-              <PixelIcon name="terminal" size={32} />
-              <strong>Terminal</strong>
-              <small>Linux</small>
-            </button>
-
-            <button
-              className="welcome-dock-item"
-              onClick={() => desktop.openApp('finder', { path: '/' })}
-            >
-              <PixelIcon name="disk" size={32} />
-              <strong>Wayne HD</strong>
-              <small>/home/wayne</small>
-            </button>
-
-            <button
-              className="welcome-dock-item"
-              onClick={() => desktop.openApp('appearance')}
-            >
-              <PixelIcon name="appearance" size={32} />
-              <strong>Appearance</strong>
-              <small>Themes</small>
-            </button>
-
-            <button
-              className="welcome-dock-item"
-              aria-label="About This Computer"
-              onClick={() => desktop.openApp('about')}
-            >
-              <PixelIcon name="info" size={32} />
-              <strong>About</strong>
-              <small>Kernel</small>
-            </button>
-          </div>
-        </fieldset>
-      </div>
-
       <div className="app-toolbar welcome-footer">
-        <span className="kernel-pill">
+        <span className="welcome-status" role="status">
           <span className={`kernel-dot ${kernel.status}`} aria-hidden="true" />
-          <span>{statusText}</span>
+          {statusText}
         </span>
-        <div className="app-actions" style={{ marginTop: 0 }}>
+        <div className="app-actions">
           <Button
             onClick={() => desktop.openApp('notes', { path: '/README.md' })}
           >

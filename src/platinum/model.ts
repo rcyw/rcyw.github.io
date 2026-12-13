@@ -10,9 +10,9 @@ import type {
   WindowParams,
 } from './types';
 
-export const MENU_HEIGHT = 20;
+export const MENU_HEIGHT = 24;
 export const STRIP_HEIGHT = 24;
-export const ICON_SIZE = { width: 88, height: 74 };
+export const ICON_SIZE = { width: 100, height: 74 };
 
 /** Applications replace matching menus and insert additional menus after their preceding contribution. */
 export function mergeMenuGroups(
@@ -187,16 +187,57 @@ export function initialIconPosition(
 ): Point {
   const menuHeight = viewport.menuHeight ?? MENU_HEIGHT;
   const stripHeight = viewport.stripHeight ?? STRIP_HEIGHT;
-  const rows = Math.max(
-    1,
-    Math.floor(
-      (viewport.height - menuHeight - stripHeight - 30) / ICON_SIZE.height,
-    ),
-  );
+  const room = viewport.height - menuHeight - stripHeight - 30;
+  const pitch = Math.max(ICON_SIZE.height, Math.min(88, Math.floor(room / 8)));
+  const rows = Math.max(1, Math.floor(room / pitch));
   return {
-    x: Math.max(8, viewport.width - 100 - Math.floor(index / rows) * 94),
-    y: menuHeight + 20 + (index % rows) * ICON_SIZE.height,
+    x: Math.max(
+      8,
+      viewport.width -
+        12 -
+        ICON_SIZE.width -
+        Math.floor(index / rows) * (ICON_SIZE.width + 4),
+    ),
+    y: menuHeight + 20 + (index % rows) * pitch,
   };
+}
+
+/** Frame the initial window between the wallpaper subject and the icon columns. */
+export function centeredBounds(
+  app: AppDefinition,
+  viewport: DesktopViewport,
+  iconCount: number,
+): Bounds {
+  const top = viewport.menuHeight ?? MENU_HEIGHT;
+  const bottom = viewport.height - (viewport.stripHeight ?? STRIP_HEIGHT);
+  const right = iconCount
+    ? initialIconPosition(iconCount - 1, viewport).x - 12
+    : viewport.width;
+  const margin = viewport.height < 520 ? 12 : viewport.width * 0.24;
+  const size = app.defaultSize ?? { width: 540, height: 360 };
+  const width = Math.min(
+    size.width,
+    Math.max(app.minSize?.width ?? 240, right - margin),
+  );
+  const free = bottom - top - size.height;
+  // Portrait displays leave the moon above the window instead of beside it.
+  const y =
+    viewport.width < viewport.height
+      ? Math.max(viewport.height * 0.26, top + free * 0.54)
+      : top + free * 0.44;
+  return visibleBounds(
+    {
+      width,
+      height: size.height,
+      x: Math.min(
+        Math.max(margin, (viewport.width - width) / 2),
+        right - width,
+      ),
+      y,
+    },
+    viewport,
+    app.minSize,
+  );
 }
 
 export function overviewTransform(
@@ -258,6 +299,9 @@ export function sanitizeLayout(
             ([, value]) => typeof value === 'string',
           ),
         ),
+        cascade: Number.isSafeInteger(candidate.cascade)
+          ? candidate.cascade
+          : undefined,
         shaded: Boolean(candidate.shaded),
         zoomed: Boolean(candidate.zoomed),
       });

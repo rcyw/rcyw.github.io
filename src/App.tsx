@@ -78,8 +78,9 @@ export function App() {
       {
         id: 'welcome',
         title: 'Welcome — Wayne (@rcyw)',
+        menuTitle: 'Welcome',
         icon: 'wayne-cat',
-        defaultSize: { width: 520, height: 470 },
+        defaultSize: { width: 600, height: 518 },
         minSize: { width: 340, height: 340 },
         windowKey: () => 'welcome',
         component: WelcomeApp,
@@ -115,7 +116,7 @@ export function App() {
         id: 'appearance',
         title: 'Appearance',
         icon: 'appearance',
-        defaultSize: { width: 470, height: 410 },
+        defaultSize: { width: 470, height: 462 },
         minSize: { width: 320, height: 320 },
         windowKey: () => 'appearance',
         component: AppearanceApp,
@@ -146,7 +147,7 @@ export function App() {
       {
         id: 'icon-desk',
         label: 'Wayne’s Desk',
-        icon: 'desktop',
+        icon: 'desk-lamp',
         onOpen: () => desktopBridge.openExternal(DESK_URL),
       },
       {

@@ -1,13 +1,14 @@
 import { useSyncExternalStore } from 'react';
-import type { DesktopLayout } from '../platinum';
+import type { DesktopLayout, DesktopProps } from '../platinum';
 
-export type WallpaperId = 'lavender' | 'grid' | 'solid' | 'bondi' | 'graphite';
+export type WallpaperId = NonNullable<DesktopProps['wallpaper']>;
 
 export const WALLPAPERS: readonly {
   id: WallpaperId;
   label: string;
   description: string;
 }[] = [
+  { id: 'twilight', label: 'Twilight', description: 'The lighthouse at dusk' },
   {
     id: 'lavender',
     label: 'Lavender',
@@ -29,7 +30,7 @@ const PREFS_KEY = 'rcyw.platinum.prefs.v1';
 const LAYOUT_KEY = 'rcyw.platinum.layout.v1';
 
 export const DEFAULT_PREFERENCES: DesktopPreferences = {
-  wallpaper: 'lavender',
+  wallpaper: 'twilight',
   iconSnap: true,
   controlStrip: true,
 };
@@ -67,6 +68,18 @@ export function loadSavedLayout(): DesktopLayout | undefined {
     if (!raw) return undefined;
     const parsed = JSON.parse(raw) as DesktopLayout;
     if (parsed && parsed.version === 1 && Array.isArray(parsed.windows)) {
+      // The previous release persisted its initial frame even without a drag.
+      for (const win of parsed.windows) {
+        if (
+          win?.appId === 'welcome' &&
+          win.cascade === undefined &&
+          win.x === 64 &&
+          win.y === 56 &&
+          win.width === 520 &&
+          win.height === 470
+        )
+          win.cascade = 0;
+      }
       return parsed;
     }
   } catch {

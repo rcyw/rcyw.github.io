@@ -22,7 +22,7 @@
 }
 .wallpaper-options {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(84px, 1fr));
+  grid-template-columns: repeat(3, minmax(0, 1fr));
   gap: 9px;
 }
 .wallpaper-swatch {
@@ -44,43 +44,11 @@
     inset 1px 1px #999,
     1px 1px #fff;
   margin-bottom: 5px;
-  background-color: #666699;
 }
-.wallpaper-swatch.lavender .swatch-preview {
-  background-color: #8585ae;
-  background-image: repeating-linear-gradient(
-    45deg,
-    transparent 0 6px,
-    #ffffff20 6px 7px
-  );
+.wallpaper-swatch:hover .swatch-preview {
+  border-color: #191949;
 }
-.wallpaper-swatch.grid .swatch-preview {
-  background-color: #828d9f;
-  background-image:
-    linear-gradient(#a8b2c5 1px, transparent 1px),
-    linear-gradient(90deg, #a8b2c5 1px, transparent 1px);
-  background-size: 8px 8px;
-}
-.wallpaper-swatch.solid .swatch-preview {
-  background-color: #666699;
-}
-.wallpaper-swatch.bondi .swatch-preview {
-  background-color: #467b87;
-  background-image: repeating-linear-gradient(
-    45deg,
-    transparent 0 6px,
-    #77b2bd38 6px 7px
-  );
-}
-.wallpaper-swatch.graphite .swatch-preview {
-  background-color: #6c727d;
-  background-image: repeating-linear-gradient(
-    135deg,
-    transparent 0 5px,
-    #959ca844 5px 6px
-  );
-}
-.wallpaper-swatch.chosen {
+.wallpaper-swatch[aria-pressed='true'] {
   outline: 2px solid #333399;
   outline-offset: 1px;
 }

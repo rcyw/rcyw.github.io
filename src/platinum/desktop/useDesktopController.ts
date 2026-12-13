@@ -2,7 +2,7 @@ import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import {
   MENU_HEIGHT,
   STRIP_HEIGHT,
-  initialIconPosition,
+  centeredBounds,
   sanitizeLayout,
   windowIdentity,
 } from '../model';
@@ -19,7 +19,6 @@ import type {
   Point,
   WindowParams,
 } from '../types';
-import { viewportSize } from './useViewport';
 
 function initialState(props: DesktopProps): DesktopLayout {
   const state = sanitizeLayout(props.initialLayout, props.apps);
@@ -40,6 +39,7 @@ function initialState(props: DesktopProps): DesktopLayout {
       y: 56 + index * 30,
       width: app.defaultSize?.width ?? 540,
       height: app.defaultSize?.height ?? 360,
+      cascade: index,
       shaded: false,
       zoomed: false,
     });
@@ -48,14 +48,54 @@ function initialState(props: DesktopProps): DesktopLayout {
   return state;
 }
 
+/** Keep slot zero for the initial window, even while it is closed. */
+function cascadeSlot(windows: DesktopWindow[], first: boolean): number {
+  if (first) return 0;
+  const occupied = new Set(windows.map((win) => win.cascade));
+  for (let slot = 1; slot <= 6; slot++) {
+    if (!occupied.has(slot)) return slot;
+  }
+  return 1 + (windows.length % 6);
+}
+
 /** Owns the persisted layout and stable commands shared by every application. */
 export function useDesktopController(
   props: DesktopProps,
   viewport: DesktopViewport,
 ) {
-  const [layout, setLayout] = useState<DesktopLayout>(() =>
+  const [savedLayout, setLayout] = useState<DesktopLayout>(() =>
     initialState(props),
   );
+  const initialApp = props.apps.find(
+    (app) => app.id === props.initialWindows?.[0]?.appId,
+  );
+  const layout = useMemo(() => {
+    if (viewport.width < 600) return savedLayout;
+    const origin =
+      initialApp && centeredBounds(initialApp, viewport, props.icons.length);
+    const menu = viewport.menuHeight ?? MENU_HEIGHT;
+    const strip = viewport.stripHeight ?? STRIP_HEIGHT;
+    return {
+      ...savedLayout,
+      windows: savedLayout.windows.map((win) => {
+        if (win.zoomed)
+          return {
+            ...win,
+            x: 6,
+            y: menu + 8,
+            width: viewport.width - 12,
+            height: viewport.height - menu - strip - 22,
+          };
+        if (win.cascade === undefined || !origin) return win;
+        if (win.cascade === 0) return { ...win, ...origin };
+        return {
+          ...win,
+          x: origin.x + win.cascade * 30,
+          y: origin.y + win.cascade * 28,
+        };
+      }),
+    };
+  }, [savedLayout, initialApp, props.icons.length, viewport]);
   // Keep the tab sequence in opening order while the saved array tracks stacking.
   const [frameOrder, setFrameOrder] = useState(() =>
     layout.windows.map((win) => win.id),
@@ -78,8 +118,9 @@ export function useDesktopController(
   );
   const closing = useRef(new Set<string>());
   useEffect(() => {
-    propsRef.current.onLayoutChange?.(layout);
-  }, [layout]);
+    // Persist user actions, not temporary geometry from a resize or rotation.
+    propsRef.current.onLayoutChange?.(savedLayout);
+  }, [savedLayout]);
 
   const activateWindow = useCallback((id: string, reveal = false) => {
     setOverview(false);
@@ -130,7 +171,10 @@ export function useDesktopController(
       setOverview(false);
       setLayout((current) => {
         const existing = current.windows.find((item) => item.id === id);
-        const index = current.windows.length % 7;
+        const index = cascadeSlot(
+          current.windows,
+          appId === propsRef.current.initialWindows?.[0]?.appId,
+        );
         const next: DesktopWindow = existing
           ? {
               ...existing,
@@ -146,6 +190,7 @@ export function useDesktopController(
               y: 48 + index * 28,
               width: app.defaultSize?.width ?? 540,
               height: app.defaultSize?.height ?? 360,
+              cascade: index,
               shaded: false,
               zoomed: false,
             };
@@ -199,12 +244,7 @@ export function useDesktopController(
     () =>
       setLayout((current) => ({
         ...current,
-        icons: Object.fromEntries(
-          propsRef.current.icons.map((icon, index) => [
-            icon.id,
-            initialIconPosition(index, viewportSize()),
-          ]),
-        ),
+        icons: {},
       })),
     [],
   );
@@ -307,14 +347,6 @@ export function useDesktopController(
                   width: win.width,
                   height: win.height,
                 },
-                x: 6,
-                y: (viewport.menuHeight ?? MENU_HEIGHT) + 8,
-                width: viewport.width - 12,
-                height:
-                  viewport.height -
-                  (viewport.menuHeight ?? MENU_HEIGHT) -
-                  (viewport.stripHeight ?? STRIP_HEIGHT) -
-                  22,
                 shaded: false,
                 zoomed: true,
               },

@@ -42,23 +42,22 @@ export function AppearanceApp({ desktop }: AppWindowProps) {
           <div>
             <strong>Desktop Appearance</strong>
             <p>
-              Pick a classic Mac OS 9 pattern (or run{' '}
-              <code>wallpaper bondi</code> in Terminal).
+              Choose a wallpaper or type <code>wallpaper ls</code> in Terminal.
             </p>
           </div>
         </div>
 
         <fieldset>
-          <legend>Desktop Pattern</legend>
+          <legend>Desktop Pictures &amp; Patterns</legend>
           <div className="wallpaper-options">
             {WALLPAPERS.map((item) => (
               <button
                 key={item.id}
                 aria-pressed={prefs.wallpaper === item.id}
-                className={`wallpaper-swatch ${item.id} ${prefs.wallpaper === item.id ? 'chosen' : ''}`}
+                className="wallpaper-swatch"
                 onClick={() => pickWallpaper(item.id)}
               >
-                <span className="swatch-preview" />
+                <span className={`swatch-preview p9-wallpaper-${item.id}`} />
                 <span>{item.label}</span>
               </button>
             ))}

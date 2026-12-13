@@ -203,6 +203,7 @@ export function useDesktopGestures({
                 ? {
                     ...candidate,
                     ...next,
+                    cascade: undefined,
                     zoomed: false,
                     restoreBounds: undefined,
                   }

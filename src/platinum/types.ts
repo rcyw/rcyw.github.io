@@ -4,6 +4,7 @@ export type IconName =
   | 'platinum'
   | 'computer'
   | 'desktop'
+  | 'desk-lamp'
   | 'windows'
   | 'disk'
   | 'folder'
@@ -39,6 +40,8 @@ export interface DesktopWindow extends Bounds {
   params: WindowParams;
   shaded: boolean;
   zoomed: boolean;
+  /** Automatic layout slot, cleared as soon as the user moves or resizes. */
+  cascade?: number;
   restoreBounds?: Bounds;
 }
 
@@ -109,6 +112,7 @@ export interface AppWindowProps {
 export interface AppDefinition {
   id: string;
   title: string;
+  menuTitle?: string;
   icon: IconName;
   /** Whether to offer this application in the system menu and pinned shortcuts. Defaults to true. */
   launchable?: boolean;
@@ -139,7 +143,7 @@ export interface DesktopProps {
   onLayoutChange?: (layout: DesktopLayout) => void;
   onTrashIcons?: (ids: string[]) => void;
   onDesktopMenu?: (ids: string[], desktop: DesktopAPI) => MenuItem[];
-  wallpaper?: 'lavender' | 'grid' | 'solid' | 'bondi' | 'graphite';
+  wallpaper?: 'twilight' | 'lavender' | 'grid' | 'solid' | 'bondi' | 'graphite';
   controlStrip?: boolean;
   /** Ordered IDs of launchable apps to pin to the Control Strip. */
   controlStripApps?: readonly string[];

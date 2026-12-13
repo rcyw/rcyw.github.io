@@ -73,7 +73,7 @@ export function WindowFrame({
         left: bounds.x,
         top: bounds.y,
         width: bounds.width,
-        height: win.shaded && !overview ? 24 : bounds.height,
+        height: win.shaded && !overview ? 'auto' : bounds.height,
         zIndex: (overview ? 400 : 100) + index,
         display: mobile && !active && !overview ? 'none' : undefined,
         transform: overview

@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 48" shape-rendering="crispEdges">
+  <defs>
+    <clipPath id="disc"><circle r="14"/></clipPath>
+  </defs>
+  <g transform="translate(32 24) rotate(-23)">
+    <ellipse rx="26" ry="5" fill="none" stroke="#a496ed" stroke-width="2"/>
+    <circle r="15" fill="#211e55"/>
+    <g clip-path="url(#disc)">
+      <path fill="#d1759c" d="M-14-14h28v28h-28z"/>
+      <circle cx="-4" cy="-4" r="15" fill="#ffac86"/>
+      <path fill="#ffda96" d="M-15-14h30v7h-30zm0 10h25v3h-25z"/>
+      <path fill="#fff4bf" d="M-12-14H7v3H-5v2h-7zm0 8h16v1h-16z"/>
+      <path fill="#e28882" d="M-12-2h26v2h-26zM-9 7H7v1H-9z"/>
+      <path fill="#9b60a3" d="M-9 10h23v5H-9z"/>
+      <path fill="#713e83" d="M-14 4q14 4 28 0v1q-14 4-28 0z"/>
+    </g>
+    <path fill="none" stroke="#feebd5" stroke-width="2" d="M-26 0a26 5 0 0 0 52 0"/>
+    <path fill="none" stroke="#b0a9ff" d="M-27 0c0 10 54 10 54 0"/>
+  </g>
+  <path fill="#fff2cd" d="M12 5h1v3h3v1h-3v3h-1V9H9V8h3zm40 26h1v2h2v1h-2v2h-1v-2h-2v-1h2z"/>
+  <path fill="#b6b0ff" d="M4 18h2v2H4zm38 24h1v1h-1zM21 2h1v1h-1zm39 19h1v1h-1zM16 43h2v2h-2z"/>
+</svg>

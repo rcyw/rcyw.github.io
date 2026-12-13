@@ -6,6 +6,7 @@ import type {
   ReactNode,
 } from 'react';
 import type { IconName } from './types';
+import deskLamp from './desk-lamp.svg';
 
 export { Select } from './select';
 
@@ -88,6 +89,8 @@ export function PixelIcon({
           <path stroke="#fff" d="M7 3h17M5 28h22" />
           <path stroke="#999" d="M8 19h11M24 19h1M7 29h18" />
         </g>
+      ) : name === 'desk-lamp' ? (
+        <image href={deskLamp} width="32" height="32" />
       ) : name === 'desktop' ? (
         <>
           <rect x="2" y="4" width="28" height="24" fill="currentColor" />
