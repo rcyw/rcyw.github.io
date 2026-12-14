@@ -1,6 +1,6 @@
 # Bundled typefaces
 
-These unmodified font files are loaded locally by `../typography.css`. A generated
+These font files are loaded locally by `../typography.css`. A generated
 project does not request a font CDN or depend on locally installed classic Apple
 fonts. The licenses are also retained as a CSS license comment in production
 builds.
@@ -22,3 +22,21 @@ Neither family covers Chinese. The shared stack explicitly falls back to PingFan
 SC on macOS, Microsoft YaHei on Windows, and Noto Sans CJK SC where available,
 followed by the browser's sans-serif fallback. CJK glyphs can therefore differ by
 host; Latin UI lettering does not depend on the host font installation.
+
+## Inter subsets
+
+The first screen uses the two `Inter-Latin-*.woff2` subsets derived from the
+bundled Inter 4.1 originals under the same SIL Open Font License. The full
+files remain available on demand for characters such as Greek and Cyrillic.
+Keep the Unicode ranges in `../typography.css` aligned with the subsets.
+
+To regenerate them from this directory with FontTools 4.69.1 and Brotli 1.2.1,
+run the following command. Normal builds use the checked-in files.
+
+```sh
+for weight in Regular SemiBold; do
+  python3 -m fontTools.subset "Inter-$weight.woff2" \
+    --unicodes='U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2190-2199,U+2212,U+2215,U+FEFF,U+FFFD' \
+    --flavor=woff2 --output-file="Inter-Latin-$weight.woff2"
+done
+```

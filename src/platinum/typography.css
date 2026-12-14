@@ -126,12 +126,17 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
   font-style: normal;
   font-display: swap;
 }
+/* Keep full Inter for extended text. CJK and the menu's ▾ use system
+   fallbacks and should not trigger a download of the full faces. */
 @font-face {
   font-family: 'Inter';
   src: url('./fonts/Inter-Regular.woff2') format('woff2');
   font-weight: 400;
   font-style: normal;
   font-display: swap;
+  unicode-range:
+    U+0100-1FFF, U+2070-218F, U+219A-25BD, U+25BF-2E18, U+A69F-A92E,
+    U+E000-F6C3, U+1F12F-1F852;
 }
 @font-face {
   font-family: 'Inter';
@@ -139,4 +144,31 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
   font-weight: 600 700;
   font-style: normal;
   font-display: swap;
+  unicode-range:
+    U+0100-1FFF, U+2070-218F, U+219A-25BD, U+25BF-2E18, U+A69F-A92E,
+    U+E000-F6C3, U+1F12F-1F852;
+}
+
+/* The later Latin faces take precedence for shared punctuation and accents. */
+@font-face {
+  font-family: 'Inter';
+  src: url('./fonts/Inter-Latin-Regular.woff2') format('woff2');
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+  unicode-range:
+    U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC,
+    U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2190-2199, U+2212,
+    U+2215, U+FEFF, U+FFFD;
+}
+@font-face {
+  font-family: 'Inter';
+  src: url('./fonts/Inter-Latin-SemiBold.woff2') format('woff2');
+  font-weight: 600 700;
+  font-style: normal;
+  font-display: swap;
+  unicode-range:
+    U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC,
+    U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2190-2199, U+2212,
+    U+2215, U+FEFF, U+FFFD;
 }

@@ -1,14 +1,16 @@
+[data-twilight] #root:empty,
 .p9-twilight {
   position: absolute;
   inset: 0;
   container-type: size;
   overflow: hidden;
   pointer-events: none;
-  background-color: #282969;
+  background-color: #202b90;
 }
 
 /* Keep the engraved stone in view on ultrawide desktops and above the
    Control Strip in short landscape windows. */
+[data-twilight] #root:empty,
 .p9-desktop > .p9-twilight {
   /* Only the stone accepts clicks, above the marquee surface and below icons. */
   z-index: 1;
@@ -19,7 +21,18 @@
   --twilight-x: 0.08;
 }
 
+@media (width < 600px) {
+  [data-twilight] #root:empty {
+    --twilight-x: 0.08;
+  }
+}
+
+[data-twilight] #root:empty::before {
+  content: '';
+}
+
 /* One cover crop for the painting and every native-pixel detail. */
+[data-twilight] #root:empty::before,
 .p9-twilight-plane {
   position: absolute;
   --plane-width: max(100cqw, calc(100cqh * 1672 / 941));
@@ -31,12 +44,46 @@
   );
   width: var(--plane-width);
   height: var(--plane-height);
+  /* The same dusk horizon stays in place from the empty root to the WebP. */
+  background:
+    radial-gradient(ellipse 31% 31% at 0% 77%, #1b225e 12%, transparent),
+    radial-gradient(ellipse 34% 26% at 100% 68%, #3c3990 10%, transparent),
+    radial-gradient(ellipse 17% 25% at 0% 26%, #ee89b485, transparent),
+    radial-gradient(ellipse 23% 26% at 100% 34%, #ffa9a28f, transparent),
+    radial-gradient(ellipse 38% 12% at 40% 61%, #ffbc83b3, transparent),
+    linear-gradient(
+      #192582,
+      #303db7 23%,
+      #7966df 41%,
+      #e485bb 54%,
+      #ffac8b 60%,
+      #9b63bf 63%,
+      #514ec0 76%,
+      #222c81 94%,
+      #161d55
+    );
 }
 
 .p9-twilight-plane > img {
   display: block;
   width: 100%;
   height: 100%;
+}
+
+.p9-twilight-plane > img:not(.is-ready) {
+  opacity: 0;
+}
+
+.p9-twilight-plane.can-fade > img.is-ready,
+.p9-twilight-plane.can-fade > .twilight-stone {
+  transition: opacity 140ms ease-out;
+}
+
+/* The engraving first enters the DOM when the picture is ready. */
+@starting-style {
+  .p9-twilight-plane.can-fade > .twilight-stone {
+    opacity: 0;
+  }
 }
 
 .twilight-stone,

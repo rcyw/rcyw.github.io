@@ -27,6 +27,7 @@ export interface DesktopPreferences {
   controlStrip: boolean;
 }
 
+// The early wallpaper preload in index.html also reads this key.
 const PREFS_KEY = 'rcyw.platinum.prefs.v1';
 const LAYOUT_KEY = 'rcyw.platinum.layout.v1';
 

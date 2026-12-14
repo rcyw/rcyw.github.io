@@ -1,4 +1,101 @@
-import { expect, test } from '@playwright/test';
+import { expect, test, type Page } from '@playwright/test';
+
+function watchWallpaper(page: Page) {
+  const requests: string[] = [];
+  page.on('request', (request) => {
+    const url = new URL(request.url());
+    if (url.pathname === '/twilight.webp')
+      requests.push(url.pathname + url.search);
+  });
+  return requests;
+}
+
+test('Twilight starts before the app and shares one request with Welcome', async ({
+  page,
+}) => {
+  const pictures = watchWallpaper(page);
+  let startApp!: () => void;
+  const gate = new Promise<void>((resolve) => {
+    startApp = resolve;
+  });
+  await page.route('**/assets/index-*.js', async (route) => {
+    await gate;
+    await route.continue();
+  });
+  try {
+    await page.goto('/', { waitUntil: 'commit' });
+    await expect.poll(() => pictures.length).toBe(1);
+    await expect(page.locator('#root')).toBeEmpty();
+    await expect
+      .poll(() =>
+        page
+          .locator('#root')
+          .evaluate(
+            (root) => getComputedStyle(root, '::before').backgroundImage,
+          ),
+      )
+      .toContain('linear-gradient');
+  } finally {
+    startApp();
+  }
+  await expect(page.locator('.twilight-tail')).toBeVisible();
+  await expect(page.locator('.p9-twilight-plane > img')).toHaveCount(2);
+  expect(pictures).toEqual(['/twilight.webp']);
+});
+
+test('a failed preload can recover both the wallpaper and the engraving', async ({
+  page,
+}) => {
+  const pictures = watchWallpaper(page);
+  await page.route('**/twilight.webp', (route) =>
+    route.abort('internetdisconnected'),
+  );
+  await page.goto('/');
+  await expect(page.locator('.p9-twilight-plane > img.is-ready')).toHaveCount(
+    2,
+  );
+  await expect(page.locator('.twilight-engraving')).toHaveCount(2);
+  await expect(page.locator('.twilight-tail')).toBeVisible();
+  expect(pictures).toEqual(['/twilight.webp', '/twilight.webp?retry']);
+});
+
+test('a different saved wallpaper skips Twilight entirely', async ({
+  page,
+}) => {
+  await page.addInitScript(() => {
+    localStorage.setItem(
+      'rcyw.platinum.prefs.v1',
+      JSON.stringify({ wallpaper: 'bondi' }),
+    );
+  });
+  const pictures = watchWallpaper(page);
+  await page.goto('/');
+  await expect(page.locator('.p9-wallpaper-bondi')).toBeVisible();
+  await expect(
+    page.locator('link[rel="preload"][href="/twilight.webp"]'),
+  ).toHaveCount(0);
+  expect(pictures).toHaveLength(0);
+});
+
+test('the first screen uses Latin Inter and loads extended characters on demand', async ({
+  page,
+}) => {
+  const fonts: string[] = [];
+  page.on('request', (request) => {
+    if (request.resourceType() === 'font' && request.url().includes('Inter-')) {
+      fonts.push(request.url());
+    }
+  });
+  await page.goto('/');
+  await expect(page.locator('.welcome-app')).toBeVisible();
+  await page.evaluate(() => document.fonts.ready);
+  expect(fonts).toHaveLength(2);
+  expect(fonts.every((url) => url.includes('Inter-Latin-'))).toBe(true);
+  await page.evaluate(async () => {
+    await document.fonts.load('400 14px Inter', 'Ω');
+  });
+  expect(fonts.some((url) => url.includes('Inter-Regular-'))).toBe(true);
+});
 
 test('Twilight animates local details and keeps the landscape still', async ({
   page,

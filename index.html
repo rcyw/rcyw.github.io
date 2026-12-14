@@ -10,6 +10,35 @@
     />
     <link rel="canonical" href="https://me.rcyw.fun/" />
     <link rel="icon" href="/favicon.svg" />
+    <script>
+      // Start the default wallpaper alongside the app, before React mounts.
+      (() => {
+        try {
+          const prefs = localStorage.getItem('rcyw.platinum.prefs.v1');
+          const wallpaper = prefs && JSON.parse(prefs)?.wallpaper;
+          // Unknown or obsolete values fall back to Twilight in preferences.ts.
+          if (
+            ['lavender', 'grid', 'solid', 'bondi', 'graphite'].includes(
+              wallpaper,
+            )
+          ) {
+            return;
+          }
+        } catch {
+          // Match the default when preferences are unavailable.
+        }
+        const link = document.createElement('link');
+        link.rel = 'preload';
+        link.as = 'image';
+        link.href = '/twilight.webp';
+        link.fetchPriority = 'high';
+        document.documentElement.dataset.twilight = 'preload';
+        link.onerror = () => {
+          document.documentElement.dataset.twilight = 'failed';
+        };
+        document.head.append(link);
+      })();
+    </script>
   </head>
   <body>
     <div id="root"></div>

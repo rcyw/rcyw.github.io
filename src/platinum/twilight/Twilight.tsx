@@ -183,13 +183,37 @@ export function Twilight({
   onOpenLetter?: () => void;
 }) {
   const scene = useRef<HTMLDivElement>(null);
+  // WebKit can reuse a failed preload. Share one fresh URL for the retry,
+  // whether the failure happened before or after React mounted.
+  const [retry, setRetry] = useState(
+    () => document.documentElement.dataset.twilight === 'failed',
+  );
   const [image, setImage] = useState<HTMLImageElement>();
+  const [painted, setPainted] = useState(false);
   const [visible, setVisible] = useState(false);
   const reduced = useReducedMotion();
   const enabled = animate && !reduced;
 
+  // Let the static scene paint before building the canvas frame strips.
+  // A cached image can be ready before the first style calculation and have
+  // no transition, so allow a paint in that case too.
   useEffect(() => {
-    if (!enabled) return;
+    if (!image || !enabled || painted) return;
+    let cancelled = false;
+    let frame = requestAnimationFrame(() => {
+      const fades = image.getAnimations().map((effect) => effect.finished);
+      void Promise.allSettled(fades).then(() => {
+        if (!cancelled) frame = requestAnimationFrame(() => setPainted(true));
+      });
+    });
+    return () => {
+      cancelled = true;
+      cancelAnimationFrame(frame);
+    };
+  }, [image, enabled, painted]);
+
+  useEffect(() => {
+    if (!enabled || !painted) return;
     // The Welcome picture is only visible in taller windows.
     let inView = false;
     const update = () => setVisible(inView && !document.hidden);
@@ -203,7 +227,7 @@ export function Twilight({
       observer.disconnect();
       document.removeEventListener('visibilitychange', update);
     };
-  }, [enabled]);
+  }, [enabled, painted]);
 
   const moving = enabled && visible && image;
   return (
@@ -212,12 +236,15 @@ export function Twilight({
       onFocus={onFocus}
       className={`p9-twilight${moving ? ' is-animated' : ''}`}
     >
-      <div className="p9-twilight-plane">
+      <div className={`p9-twilight-plane${enabled ? ' can-fade' : ''}`}>
         <img
-          src="/twilight.webp"
+          src={retry ? '/twilight.webp?retry' : '/twilight.webp'}
+          fetchPriority="high"
+          className={image ? 'is-ready' : undefined}
           alt=""
           draggable={false}
           onLoad={(e) => setImage(e.currentTarget)}
+          onError={retry ? undefined : () => setRetry(true)}
         />
         {image && <Engraving onOpen={onOpenLetter} />}
         {moving && (
