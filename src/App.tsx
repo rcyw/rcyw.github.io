@@ -19,6 +19,7 @@ import type {
 import { AboutApp } from './apps/AboutApp';
 import { AppearanceApp } from './apps/AppearanceApp';
 import { FinderApp } from './apps/FinderApp';
+import { LetterWindow } from './apps/letter/LetterWindow';
 import { NotesApp } from './apps/NotesApp';
 import { WelcomeApp } from './apps/WelcomeApp';
 
@@ -111,6 +112,17 @@ export function App() {
         minSize: { width: 300, height: 240 },
         windowKey: (params) => `notes:${params.path || '/README.md'}`,
         component: NotesApp,
+      },
+      {
+        id: 'letter',
+        title: '给居居 — SimpleText',
+        menuTitle: 'SimpleText',
+        icon: 'notes',
+        launchable: false,
+        centered: true,
+        defaultSize: { width: 640, height: 670 },
+        minSize: { width: 310, height: 260 },
+        component: LetterWindow,
       },
       {
         id: 'appearance',
@@ -224,6 +236,7 @@ export function App() {
       initialWindows={[{ appId: 'welcome' }]}
       wallpaper={prefs.wallpaper}
       animateTwilight={prefs.animateTwilight}
+      onOpenLetter={() => desktopRef.current?.openApp('letter')}
       controlStrip={prefs.controlStrip}
       controlStripApps={['welcome', 'finder', 'terminal']}
       iconSnap={prefs.iconSnap}

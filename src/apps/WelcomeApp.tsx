@@ -25,8 +25,11 @@ export function WelcomeApp({ desktop }: AppWindowProps) {
     <div className="welcome-app">
       <div className="welcome-body">
         {wallpaper === 'twilight' && (
-          <div className="welcome-picture" aria-hidden="true">
-            <Twilight animate={animateTwilight} />
+          <div className="welcome-picture">
+            <Twilight
+              animate={animateTwilight}
+              onOpenLetter={() => desktop.openApp('letter')}
+            />
           </div>
         )}
         <header className="welcome-banner">

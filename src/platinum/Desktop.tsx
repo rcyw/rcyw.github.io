@@ -47,6 +47,7 @@ export function Desktop(props: DesktopProps) {
     (win) => win.id === layout.activeWindowId,
   );
   const activeApp = props.apps.find((app) => app.id === activeWindow?.appId);
+  const wallpaperVisible = !mobile || !activeWindow || activeWindow.shaded;
   const applicationMenu: MenuGroup = {
     id: 'platinum-applications',
     label: 'Applications',
@@ -103,9 +104,10 @@ export function Desktop(props: DesktopProps) {
     >
       {props.wallpaper === 'twilight' && (
         <Twilight
-          animate={
-            !!props.animateTwilight &&
-            (!mobile || !activeWindow || activeWindow.shaded || overview)
+          animate={!!props.animateTwilight && (wallpaperVisible || overview)}
+          onFocus={gestures.focusDesktop}
+          onOpenLetter={
+            wallpaperVisible && !overview ? props.onOpenLetter : undefined
           }
         />
       )}

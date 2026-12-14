@@ -96,7 +96,17 @@ export function loadSavedLayout(): DesktopLayout | undefined {
 
 export function saveLayout(layout: DesktopLayout): void {
   try {
-    window.localStorage.setItem(LAYOUT_KEY, JSON.stringify(layout));
+    // The letter only opens from the engraving, even after a reload.
+    const windows = layout.windows.filter((win) => win.appId !== 'letter');
+    const activeWindowId =
+      layout.activeWindowId &&
+      !windows.some((win) => win.id === layout.activeWindowId)
+        ? (windows.at(-1)?.id ?? null)
+        : layout.activeWindowId;
+    window.localStorage.setItem(
+      LAYOUT_KEY,
+      JSON.stringify({ ...layout, windows, activeWindowId }),
+    );
   } catch {
     // Ignore storage quota / private mode errors.
   }

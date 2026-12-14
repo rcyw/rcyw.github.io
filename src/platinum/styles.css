@@ -271,6 +271,7 @@ a {
 }
 .p9-desktop-icon {
   position: absolute;
+  z-index: 2;
   width: 100px;
   height: 74px;
   display: flex;

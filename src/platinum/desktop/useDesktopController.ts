@@ -87,7 +87,14 @@ export function useDesktopController(
             height: viewport.height - menu - strip - 22,
           };
         if (win.cascade === undefined || !origin) return win;
-        if (win.cascade === 0) return { ...win, ...origin };
+        if (win.cascade === 0) {
+          const app = props.apps.find((item) => item.id === win.appId);
+          const bounds =
+            app && app !== initialApp
+              ? centeredBounds(app, viewport, props.icons.length)
+              : origin;
+          return { ...win, ...bounds };
+        }
         return {
           ...win,
           x: origin.x + win.cascade * 30,
@@ -95,7 +102,7 @@ export function useDesktopController(
         };
       }),
     };
-  }, [savedLayout, initialApp, props.icons.length, viewport]);
+  }, [savedLayout, initialApp, props.apps, props.icons.length, viewport]);
   // Keep the tab sequence in opening order while the saved array tracks stacking.
   const [frameOrder, setFrameOrder] = useState(() =>
     layout.windows.map((win) => win.id),
@@ -173,7 +180,7 @@ export function useDesktopController(
         const existing = current.windows.find((item) => item.id === id);
         const index = cascadeSlot(
           current.windows,
-          appId === propsRef.current.initialWindows?.[0]?.appId,
+          app.centered || appId === propsRef.current.initialWindows?.[0]?.appId,
         );
         const next: DesktopWindow = existing
           ? {

@@ -388,7 +388,17 @@
     position: relative;
     overflow: hidden;
     --twilight-x: 0.1;
-    --twilight-y: 0.45;
+  }
+  /* Pan just enough to keep the stone in even a shallow landscape. */
+  .welcome-picture .p9-twilight-plane {
+    top: min(
+      (100% - var(--plane-height)) * 0.45,
+      100% - var(--plane-height) * 0.94
+    );
+  }
+  .welcome-picture .twilight-letter {
+    height: 44px;
+    transform: translate(-50%, -85%);
   }
   .p9-wallpaper-twilight .welcome-banner {
     flex: none;

@@ -56,11 +56,10 @@ const yPercent = (value: number) => (100 * value) / 941 + '%';
 const ju =
   'M4 0h2v2H4z M4 4H6V11H5V12H4V13H1V12H0V10H1V11H3V10H4Z M8 4H10V8H12V7H13V4H15V10H13V9H12V10H9V9H8Z';
 
-function Engraving() {
+function Engraving({ onOpen }: { onOpen?: () => void }) {
   return (
-    <svg
-      className="twilight-engraving"
-      viewBox="0 0 32 14"
+    <span
+      className="twilight-stone"
       style={{
         left: xPercent(261),
         top: yPercent(858),
@@ -68,15 +67,30 @@ function Engraving() {
         height: yPercent(14),
       }}
     >
-      <title>juju</title>
-      {[1, 17].map((x) => (
-        <g key={x} transform={`translate(${x} 0)`}>
-          <path d={ju} transform="translate(-.5 1)" fill="#a77999" />
-          <path d={ju} fill="#18164b" />
-          <path d="M4 2h1v1H4z M1 13h2v1H1z M9 10h2v1H9z" fill="#d59393" />
-        </g>
-      ))}
-    </svg>
+      <svg
+        aria-hidden="true"
+        className="twilight-engraving"
+        viewBox="0 0 32 14"
+      >
+        <title>juju</title>
+        {[1, 17].map((x) => (
+          <g key={x} transform={`translate(${x} 0)`}>
+            <path d={ju} transform="translate(-.5 1)" fill="#a77999" />
+            <path d={ju} fill="#18164b" />
+            <path d="M4 2h1v1H4z M1 13h2v1H1z M9 10h2v1H9z" fill="#d59393" />
+          </g>
+        ))}
+      </svg>
+      {onOpen && (
+        <button
+          className="twilight-letter"
+          type="button"
+          lang="zh-CN"
+          aria-label="juju · 给居居"
+          onClick={onOpen}
+        />
+      )}
+    </span>
   );
 }
 
@@ -159,7 +173,15 @@ function AnimatedSprite({
   );
 }
 
-export function Twilight({ animate }: { animate: boolean }) {
+export function Twilight({
+  animate,
+  onFocus,
+  onOpenLetter,
+}: {
+  animate: boolean;
+  onFocus?: () => void;
+  onOpenLetter?: () => void;
+}) {
   const scene = useRef<HTMLDivElement>(null);
   const [image, setImage] = useState<HTMLImageElement>();
   const [visible, setVisible] = useState(false);
@@ -187,8 +209,8 @@ export function Twilight({ animate }: { animate: boolean }) {
   return (
     <div
       ref={scene}
+      onFocus={onFocus}
       className={`p9-twilight${moving ? ' is-animated' : ''}`}
-      aria-hidden="true"
     >
       <div className="p9-twilight-plane">
         <img
@@ -197,7 +219,7 @@ export function Twilight({ animate }: { animate: boolean }) {
           draggable={false}
           onLoad={(e) => setImage(e.currentTarget)}
         />
-        {image && <Engraving />}
+        {image && <Engraving onOpen={onOpenLetter} />}
         {moving && (
           <>
             {sprites.map((sprite) => (

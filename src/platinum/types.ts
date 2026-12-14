@@ -116,6 +116,8 @@ export interface AppDefinition {
   icon: IconName;
   /** Whether to offer this application in the system menu and pinned shortcuts. Defaults to true. */
   launchable?: boolean;
+  /** Use the centered desktop slot until the user moves or resizes the window. */
+  centered?: boolean;
   /** Overrides the parameterless launcher action from a menu, pinned shortcut or desktop icon. */
   onLaunch?: () => void;
   defaultSize?: Size;
@@ -145,6 +147,7 @@ export interface DesktopProps {
   onDesktopMenu?: (ids: string[], desktop: DesktopAPI) => MenuItem[];
   wallpaper?: 'twilight' | 'lavender' | 'grid' | 'solid' | 'bondi' | 'graphite';
   animateTwilight?: boolean;
+  onOpenLetter?: () => void;
   controlStrip?: boolean;
   /** Ordered IDs of launchable apps to pin to the Control Strip. */
   controlStripApps?: readonly string[];
