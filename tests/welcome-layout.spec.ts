@@ -30,6 +30,8 @@ test('Welcome keeps its links and launchers in view', async ({
     ? [
         [390, 844],
         [320, 568],
+        [568, 320],
+        [640, 360],
         [667, 375],
         [844, 390],
       ]
@@ -40,9 +42,9 @@ test('Welcome keeps its links and launchers in view', async ({
   for (const [width, height] of sizes) {
     const frame = await openWelcome(page, width, height);
     const items = frame.locator(
-      'a.project-row, button.welcome-dock-item, .welcome-footer button',
+      '.welcome-links a, a.project-row, button.welcome-dock-item, .welcome-footer button',
     );
-    await expect(items).toHaveCount(8);
+    await expect(items).toHaveCount(10);
     for (const item of await items.all()) {
       await expect(item).toBeInViewport({ ratio: 1 });
     }

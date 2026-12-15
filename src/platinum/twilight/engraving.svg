@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 14">
+  <title>juju</title>
+  <defs>
+    <path id="letters" d="M4 0h2v2H4z M4 4H6V11H5V12H4V13H1V12H0V10H1V11H3V10H4Z M8 4H10V8H12V7H13V4H15V10H13V9H12V10H9V9H8Z"/>
+    <g id="ju">
+      <use href="#letters" transform="translate(-.5 1)" fill="#a77999"/>
+      <use href="#letters" fill="#18164b"/>
+      <path d="M4 2h1v1H4z M1 13h2v1H1z M9 10h2v1H9z" fill="#d59393"/>
+    </g>
+  </defs>
+  <use href="#ju" x="1"/>
+  <use href="#ju" x="17"/>
+</svg>

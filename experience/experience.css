@@ -1,0 +1,394 @@
+@import '../src/platinum/styles.css';
+
+/* Keep native document scrolling, even on the phone-sized desktop. */
+html,
+body {
+  height: auto;
+  overflow: visible;
+}
+body {
+  min-height: 100svh;
+  padding: 12px;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  place-items: center;
+  background: linear-gradient(#273393, #a077c5 52%, #303c8b);
+}
+/* Keep the cat and its stone clear of the paper on smaller screens. */
+.landscape {
+  position: fixed;
+  left: var(--pan, 16%);
+  /* On ultrawide monitors keep the bottom of the stone in view. */
+  top: min(56%, 100% - 22vw);
+  transform: translate(calc(-1 * var(--pan, 16%)), -56%);
+  width: max(100vw, 100vh * 1672 / 941);
+  aspect-ratio: 1672 / 941;
+  z-index: -1;
+  background: url('/twilight.webp') center / cover;
+}
+.landscape::after {
+  content: '';
+  position: absolute;
+  left: calc(100% * 261 / 1672);
+  top: calc(100% * 858 / 941);
+  width: calc(100% * 32 / 1672);
+  aspect-ratio: 32 / 14;
+  background: url('../src/platinum/twilight/engraving.svg') center / contain
+    no-repeat;
+}
+@media screen and (960px <= width < 1300px) {
+  body {
+    justify-items: start;
+    padding-left: 21vw;
+  }
+  .landscape {
+    --pan: 24%;
+  }
+}
+@media screen and (width < 960px) {
+  .landscape {
+    display: none;
+  }
+}
+@media screen and (740px <= width < 960px) and (height >= 1000px) {
+  body {
+    padding-bottom: 26svh;
+  }
+  .landscape {
+    display: block;
+  }
+}
+main.p9-window {
+  position: static;
+  width: min(100%, 752px);
+  max-height: none;
+  --ink: #1c2039;
+  --muted: #535873;
+  --line: #d4d5e3;
+}
+.p9-window-titlebar {
+  position: relative;
+  justify-content: center;
+  touch-action: auto;
+  padding-inline: 22px;
+}
+.p9-window-titlebar::before,
+.p9-window-titlebar::after {
+  content: '';
+  height: 12px;
+  flex: 1;
+  background: repeating-linear-gradient(
+    #fff 0 1px,
+    transparent 1px 2px,
+    #777 2px 3px
+  );
+}
+.p9-window-titlebar .p9-window-control {
+  position: absolute;
+  left: 2px;
+}
+.p9-window-control::before {
+  content: '';
+  position: absolute;
+  inset: -6px;
+}
+.p9-window-control:hover {
+  background: white;
+}
+nav {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 5px 9px;
+  border: 1px solid #777;
+  border-bottom: none;
+  background: #e5e5e5;
+  box-shadow: inset 1px 1px white;
+  font-family: var(--p9-font);
+}
+nav a {
+  color: inherit;
+  text-decoration: none;
+}
+.back {
+  padding: 4px;
+}
+.back:hover {
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+.languages {
+  display: flex;
+  border: 1px solid #323232;
+  border-radius: 3px;
+}
+.languages > * {
+  padding: 3px 10px;
+  min-width: 58px;
+  text-align: center;
+  background: linear-gradient(white, #ddd);
+  box-shadow:
+    inset 1px 1px white,
+    inset -1px -1px #888;
+}
+.languages > :first-child {
+  border-right: 1px solid #555;
+}
+.languages a:hover {
+  background: white;
+}
+.languages [aria-current] {
+  background: var(--p9-lavender);
+  box-shadow: inset 1px 1px #706c99;
+}
+article {
+  color: var(--ink);
+  background: white;
+  border: 1px solid #777;
+  box-shadow: inset 1px 1px #bbb;
+  padding: 26px 36px 22px;
+  font-size: 14px;
+  line-height: 1.65;
+  overflow-wrap: anywhere;
+  text-wrap: pretty;
+}
+article a {
+  color: var(--p9-highlight);
+  text-decoration-color: #9999ca;
+  text-underline-offset: 3px;
+  font-weight: 600;
+}
+article a:hover {
+  color: #14146c;
+  text-decoration-color: currentColor;
+  background: #eeeeff;
+}
+p,
+h1,
+h2,
+h3,
+dl,
+dd {
+  margin: 0;
+}
+header {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  margin-bottom: 14px;
+}
+header img {
+  image-rendering: pixelated;
+}
+h1 {
+  display: inline-block;
+  margin-right: 8px;
+  font: 26px/1.3 var(--p9-font);
+}
+header p {
+  color: var(--muted);
+}
+.focus {
+  margin-left: auto;
+  font-size: clamp(12px, 3.75vw, 13px);
+}
+h2 {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin: 22px 0 10px;
+  color: #434479;
+  font: 14px/1.5 var(--p9-font);
+}
+h2::after {
+  content: '';
+  flex: 1;
+  border-top: 1px solid var(--line);
+}
+h2:lang(zh) {
+  font: 600 15px/1.5 var(--p9-body-font);
+}
+h3 {
+  display: flex;
+  align-items: baseline;
+  flex-wrap: wrap;
+  gap: 2px 12px;
+  font-size: 16px;
+}
+p + h3 {
+  margin-top: 14px;
+}
+small {
+  margin-left: auto;
+  color: var(--muted);
+  font-size: 13px;
+  font-weight: 400;
+  font-variant-numeric: tabular-nums;
+}
+section p {
+  margin-top: 4px;
+}
+dl {
+  margin-top: 10px;
+  display: grid;
+  grid-template-columns: max-content 1fr;
+  gap: 7px 18px;
+}
+footer {
+  position: relative;
+  margin-top: 24px;
+  padding: 14px 0 0 58px;
+  border-top: 1px solid var(--line);
+  background: url('../src/apps/orbit.svg') left calc(50% + 7px) / 48px 36px
+    no-repeat;
+}
+.motto {
+  display: block;
+  font: 14px/1.6 var(--p9-font);
+  color: var(--ink);
+}
+.motto strong {
+  display: block;
+  font-weight: inherit;
+}
+.motto b {
+  display: inline-block;
+  /* Reserve "prototype." plus the cursor, including while deleting. */
+  min-width: 11ch;
+  font-family: var(--p9-mono);
+  color: var(--p9-highlight);
+}
+footer button {
+  display: block;
+  border: 0;
+  padding: 0;
+  background: transparent;
+  text-align: left;
+  cursor: pointer;
+}
+.motto-planet {
+  position: absolute;
+  left: 0;
+  top: calc(50% + 7px);
+  transform: translateY(-50%);
+  width: 48px;
+  height: 44px;
+}
+.motto-replay {
+  max-width: 100%;
+}
+@media screen {
+  .motto-replay + .motto {
+    display: none;
+  }
+}
+@media (hover: hover) {
+  .motto-replay:hover b {
+    text-decoration: underline dotted;
+    text-underline-offset: 3px;
+  }
+  .motto-planet:hover {
+    background: #ccccff30;
+  }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .typing b::after {
+    content: '';
+    display: inline-block;
+    width: 0.8ch;
+    height: 0.9em;
+    background: currentColor;
+    vertical-align: -0.1em;
+  }
+  .typing b:not(.editing)::after {
+    animation: motto-blink 900ms step-end infinite;
+  }
+}
+@keyframes motto-blink {
+  60% {
+    opacity: 0;
+  }
+}
+@media screen and (width >= 800px) and (height <= 750px) {
+  article {
+    padding-block: 18px;
+  }
+  h2,
+  footer {
+    margin-top: 16px;
+  }
+}
+@media screen and (width < 660px) {
+  body {
+    padding: 8px 6px;
+  }
+  article {
+    padding: 20px 18px;
+  }
+  header {
+    flex-wrap: wrap;
+    gap: 10px;
+  }
+  header img {
+    width: 56px;
+    height: 56px;
+  }
+  .focus {
+    width: 100%;
+  }
+  dl {
+    display: block;
+  }
+  dt {
+    margin-top: 12px;
+  }
+  :is(p, dd):lang(zh) {
+    text-wrap: balance;
+  }
+  p:has(> .term) {
+    text-wrap: wrap;
+  }
+  .term {
+    display: inline-block;
+    max-width: 100%;
+  }
+}
+@media screen and (width < 360px) {
+  .motto {
+    font-size: 13px;
+  }
+}
+@media (pointer: coarse) {
+  nav a,
+  .languages > * {
+    padding-block: 7px;
+  }
+}
+@media print {
+  body {
+    display: block;
+    background: white;
+    min-height: 0;
+    padding: 0;
+  }
+  .landscape,
+  .p9-window-titlebar,
+  nav,
+  footer button {
+    display: none;
+  }
+  main.p9-window.is-active,
+  article {
+    display: block;
+    width: 100%;
+    max-width: none;
+    background: white;
+    border: 0;
+    box-shadow: none;
+    padding: 0;
+  }
+  footer {
+    padding-left: 0;
+    background: none;
+  }
+}

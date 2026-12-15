@@ -7,6 +7,8 @@ export const SEED_HOME_FILES: SeedFileTree = {
 
 I build open-source tools and infrastructure for people working with AI agents.
 
+[Experience](/experience/) — from agent sandboxes to my personal cloud workstation.
+
 Welcome to my little corner of the web:
 - Outside: a classic Mac OS 9 Platinum desktop
 - Inside: a real Linux 7.x kernel running Alpine Linux in WebAssembly (unkernel)
@@ -31,6 +33,8 @@ and watch Finder & SimpleText update in real time!
   'README.zh-CN.md': `# 你好，我是 Wayne (@rcyw)
 
 我专注于为人与 AI Agent 协作构建开源工具与基础设施。
+
+[工作经历与个人作品](/experience/zh/) — 从智能体沙箱到个人云工作站。
 
 欢迎来到我的复古个人电脑主页：
 - 外壳：经典 Mac OS 9 Platinum 桌面

@@ -41,14 +41,22 @@ export function WelcomeApp({ desktop }: AppWindowProps) {
           <div className="welcome-banner-copy">
             <h1>Hi, I’m Wayne.</h1>
             <p>I build open-source tools for people working with AI agents.</p>
-            <a
-              className="welcome-handle-link"
-              href="https://github.com/rcyw"
-              rel="me"
-            >
-              @rcyw on GitHub{' '}
-              <span className="welcome-arrow" aria-hidden="true" />
-            </a>
+            <div className="welcome-links">
+              <a
+                href={
+                  navigator.language.startsWith('zh')
+                    ? '/experience/zh/'
+                    : '/experience/'
+                }
+              >
+                Experience
+              </a>
+              <span aria-hidden="true">·</span>
+              <a href="https://github.com/rcyw" rel="me">
+                @rcyw on GitHub
+                <span className="welcome-arrow" aria-hidden="true" />
+              </a>
+            </div>
           </div>
           <div className="welcome-planet" aria-hidden="true" />
         </header>

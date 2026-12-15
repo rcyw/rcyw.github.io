@@ -61,17 +61,26 @@
   color: #f3f1ff;
   text-wrap: balance;
 }
-.welcome-handle-link {
-  display: inline-flex;
+.welcome-links {
+  display: flex;
   align-items: center;
-  gap: 6px;
+  gap: 0 9px;
+  flex-wrap: wrap;
   color: #ffdfab;
   font-size: 12px;
   font-weight: 600;
+}
+.welcome-links a {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  color: inherit;
+  padding-block: 4px;
+  margin-block: -4px;
   text-underline-offset: 3px;
 }
-.welcome-handle-link:hover,
-.welcome-handle-link:focus-visible {
+.welcome-links a:hover,
+.welcome-links a:focus-visible {
   color: #fff;
   outline-color: #fff;
 }
@@ -305,6 +314,10 @@
   }
 }
 @container welcome (width < 340px) {
+  .welcome-links {
+    font-size: 11px;
+    column-gap: 6px;
+  }
   .welcome-banner {
     gap: 10px;
     padding-inline: 11px;
@@ -380,6 +393,9 @@
   .p9-desktop:not(.p9-wallpaper-twilight) .welcome-banner-copy {
     flex: none;
   }
+  .p9-desktop:not(.p9-wallpaper-twilight) .welcome-links {
+    justify-content: center;
+  }
 }
 @container welcome (height > 530px) {
   .p9-wallpaper-twilight .welcome-picture {
@@ -413,15 +429,15 @@
       url('/twilight.webp') right 46% / cover;
   }
 }
-@container welcome (height < 355px) and (width >= 410px) {
+@container welcome (height < 355px) and (width >= 340px) {
   .welcome-banner {
-    gap: 10px;
-    padding-block: 7px;
+    gap: 8px;
+    padding: 6px 10px;
   }
   .welcome-cat-avatar,
   .welcome-planet {
-    height: 54px;
-    width: 54px;
+    height: 44px;
+    width: 44px;
   }
   .welcome-banner-copy {
     display: flex;
@@ -431,7 +447,7 @@
     max-width: 390px;
   }
   .welcome-banner h1 {
-    font-size: 17px;
+    font-size: 16px;
   }
   .welcome-banner p {
     order: 1;
@@ -441,13 +457,13 @@
   }
   .welcome-content {
     display: grid;
-    grid-template-columns: 1fr minmax(150px, 33%);
-    padding: 6px 9px;
-    gap: 8px;
+    grid-template-columns: 1fr minmax(142px, 33%);
+    padding: 5px 7px;
+    gap: 7px;
   }
   .project-row {
-    padding: 4px 6px;
-    gap: 6px;
+    padding: 3px 4px;
+    gap: 4px;
   }
   .project-row strong {
     font-size: 12px;
@@ -482,14 +498,59 @@
     padding-block: 6px;
   }
 }
-@container welcome (height < 355px) and (410px <= width < 490px) {
-  .project-row {
-    padding-inline: 4px;
-    gap: 4px;
+@container welcome (height < 355px) and (340px <= width < 495px) {
+  .welcome-planet {
+    display: none;
+  }
+  .welcome-links {
+    font-size: 11px;
+    column-gap: 6px;
   }
   .project-row :is(.p9-pixel-icon, .project-thumb) {
     width: 24px;
     height: 24px;
+  }
+}
+/* Short landscape screens still need every link and launcher in view. */
+@container welcome (height < 355px) and (340px <= width < 410px) {
+  .welcome-banner-copy {
+    display: block;
+  }
+  .welcome-banner p {
+    margin-bottom: 4px;
+  }
+  .project-row {
+    padding: 8px 6px;
+    gap: 7px;
+  }
+  .project-row p {
+    display: none;
+  }
+}
+@container welcome (height < 260px) and (width >= 340px) {
+  .welcome-content,
+  .welcome-footer {
+    padding-block: 3px;
+  }
+  .welcome-group {
+    padding-block: 0;
+  }
+  .welcome-dock {
+    gap: 0;
+  }
+  .welcome-dock-item {
+    line-height: 13px;
+  }
+}
+@container welcome (height < 232px) and (width >= 410px) {
+  .welcome-banner {
+    padding-block: 3px;
+  }
+  .welcome-section-title {
+    margin-bottom: 2px;
+  }
+  .project-row {
+    padding-block: 1px;
   }
 }
 @media (pointer: coarse) {
