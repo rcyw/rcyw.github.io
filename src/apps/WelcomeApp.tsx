@@ -32,7 +32,7 @@ export function WelcomeApp({ desktop }: AppWindowProps) {
             />
           </div>
         )}
-        <header className="welcome-banner">
+        <header className="welcome-banner app-starfield">
           <PixelIcon
             name="wayne-cat"
             size={80}
@@ -54,7 +54,7 @@ export function WelcomeApp({ desktop }: AppWindowProps) {
               <span aria-hidden="true">·</span>
               <a href="https://github.com/rcyw" rel="me">
                 @rcyw on GitHub
-                <span className="welcome-arrow" aria-hidden="true" />
+                <span className="app-external-arrow" aria-hidden="true" />
               </a>
             </div>
           </div>
@@ -75,20 +75,28 @@ export function WelcomeApp({ desktop }: AppWindowProps) {
                   height={40}
                   alt=""
                 />
-                <div className="project-row-text">
+                <span className="project-row-text">
                   <strong>Wayne’s Desk</strong>
-                  <p>Essays, notes &amp; daily AI briefs.</p>
-                </div>
-                <span className="welcome-arrow" aria-hidden="true" />
+                  <span className="project-description">
+                    Essays, notes &amp; daily AI briefs.
+                  </span>
+                </span>
+                <span className="app-external-arrow" aria-hidden="true" />
               </a>
-              <a className="project-row" href="https://github.com/cofy-x">
+              <button
+                type="button"
+                className="project-row"
+                onClick={() => desktop.openApp('cofy-x')}
+              >
                 <PixelIcon name="cofy-x" size={40} />
-                <div className="project-row-text">
+                <span className="project-row-text">
                   <strong>cofy-x</strong>
-                  <p>Open-source tools for human–agent collaboration.</p>
-                </div>
-                <span className="welcome-arrow" aria-hidden="true" />
-              </a>
+                  <span className="project-description">
+                    Open-source tools and interactive experiments.
+                  </span>
+                </span>
+                <span className="project-chevron" aria-hidden="true" />
+              </button>
             </div>
           </section>
 

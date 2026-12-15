@@ -32,14 +32,6 @@
   overflow: hidden;
   text-shadow: 1px 1px #16143f;
 }
-.welcome-banner::before {
-  content: '';
-  position: absolute;
-  inset: 0;
-  pointer-events: none;
-  mask-image: radial-gradient(ellipse 35% 50%, transparent 65%, black);
-  background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='229' height='107'%3E%3Cpath fill='%23afacf2' d='M10 13h2v2h-2zM96 7h1v1h-1zM29 68h1v1h-1zM74 53h2v2h-2zM161 8h1v1h-1zM131 80h2v2h-2zM202 93h1v1h-1zM216 29h1v1h-1zM106 39h1v1h-1z'/%3E%3C/svg%3E");
-}
 .welcome-cat-avatar {
   position: relative;
   filter: drop-shadow(3px 3px #12102f96);
@@ -90,15 +82,6 @@
   height: 96px;
   background: url('./orbit.svg') center / contain no-repeat;
 }
-.welcome-arrow {
-  display: inline-block;
-  flex: none;
-  width: 10px;
-  height: 10px;
-  background: currentColor;
-  mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 10 10' shape-rendering='crispEdges'%3E%3Cpath d='M2 0h8v8H8V3L1 10 0 9l7-7H2z'/%3E%3C/svg%3E")
-    center / contain no-repeat;
-}
 .welcome-content {
   display: flex;
   flex-direction: column;
@@ -130,8 +113,14 @@
   display: flex;
   align-items: center;
   gap: 14px;
+  width: 100%;
+  border: 0;
+  background: transparent;
   padding: 11px 16px 11px 13px;
   color: #202034;
+  cursor: pointer;
+  text-align: left;
+  font-family: var(--p9-body-font);
   text-decoration: none;
 }
 .project-row + .project-row {
@@ -145,7 +134,8 @@
   display: block;
   font: 14px/20px var(--p9-font);
 }
-.project-row p {
+.project-description {
+  display: block;
   margin: 2px 0 0;
   font-size: 13px;
   line-height: 18px;
@@ -156,10 +146,14 @@
   image-rendering: pixelated;
   flex: none;
 }
-.project-row .welcome-arrow {
+.project-row :is(.app-external-arrow, .project-chevron) {
   color: #474788;
   width: 12px;
   height: 12px;
+}
+.project-chevron {
+  background: currentColor;
+  clip-path: polygon(20% 0, 45% 0, 95% 50%, 45% 100%, 20% 100%, 70% 50%);
 }
 .project-row:hover,
 .project-row:focus-visible {
@@ -170,8 +164,8 @@
   background: var(--p9-highlight);
 }
 .project-row:active,
-.project-row:active p,
-.project-row:active .welcome-arrow {
+.project-row:active .project-description,
+.project-row:active :is(.app-external-arrow, .project-chevron) {
   color: white;
 }
 .welcome-group {
@@ -287,7 +281,7 @@
     gap: 11px;
     padding-inline: 11px;
   }
-  .project-row p {
+  .project-description {
     font-size: 12px;
     line-height: 17px;
   }
@@ -337,7 +331,7 @@
     font-size: 12px;
     line-height: 17px;
   }
-  .project-row p {
+  .project-description {
     font-size: 11px;
     line-height: 15px;
   }
@@ -469,7 +463,7 @@
     font-size: 12px;
     line-height: 17px;
   }
-  .project-row p {
+  .project-description {
     font-size: 11px;
     line-height: 15px;
   }
@@ -523,7 +517,7 @@
     padding: 8px 6px;
     gap: 7px;
   }
-  .project-row p {
+  .project-description {
     display: none;
   }
 }
@@ -559,12 +553,16 @@
   }
 }
 @media (prefers-reduced-motion: no-preference) and (hover: hover) {
-  .project-row .welcome-arrow,
+  .project-row .app-external-arrow,
+  .project-chevron,
   .welcome-dock-item svg {
     transition: transform 100ms steps(2);
   }
-  .project-row:is(:hover, :focus-visible) .welcome-arrow {
+  .project-row:is(:hover, :focus-visible) .app-external-arrow {
     transform: translate(2px, -2px);
+  }
+  .project-row:is(:hover, :focus-visible) .project-chevron {
+    transform: translateX(2px);
   }
   .welcome-dock-item:is(:hover, :focus-visible) svg {
     transform: translateY(-2px);

@@ -42,7 +42,7 @@ test('Welcome keeps its links and launchers in view', async ({
   for (const [width, height] of sizes) {
     const frame = await openWelcome(page, width, height);
     const items = frame.locator(
-      '.welcome-links a, a.project-row, button.welcome-dock-item, .welcome-footer button',
+      '.welcome-links a, .project-row, button.welcome-dock-item, .welcome-footer button',
     );
     await expect(items).toHaveCount(10);
     for (const item of await items.all()) {

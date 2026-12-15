@@ -1,0 +1,251 @@
+.cofy-app {
+  container: cofy / size;
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  background: #e5e5e5;
+}
+.cofy-banner {
+  position: relative;
+  display: flex;
+  flex: none;
+  align-items: center;
+  gap: 16px;
+  padding: 14px 24px;
+  background: linear-gradient(110deg, #171948, #31327b 68%, #5950a0);
+  color: white;
+  border-bottom: 1px solid #191932;
+  box-shadow: 0 1px white;
+}
+.cofy-banner svg {
+  flex: none;
+  filter: drop-shadow(3px 3px #12102f96);
+}
+.cofy-banner h2 {
+  font: 22px/1.25 var(--p9-font);
+  margin: 0;
+  text-shadow: 2px 2px #15123a;
+}
+.cofy-banner h2:focus-visible {
+  outline-color: white;
+}
+.cofy-banner p {
+  font-size: 13px;
+  text-wrap: balance;
+  margin: 4px 0 0;
+  color: #f3f1ff;
+}
+.cofy-banner a {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  min-height: 44px;
+  margin-left: auto;
+  color: #ffdfab;
+  font-weight: 600;
+  text-underline-offset: 3px;
+}
+.cofy-banner a:is(:hover, :focus-visible) {
+  color: white;
+  outline-color: white;
+}
+.cofy-projects {
+  flex: 1;
+  margin: 14px clamp(9px, 3cqw, 18px) 16px;
+  padding: 1px;
+  overflow: auto;
+  background: white;
+  border: 1px solid #777;
+  box-shadow:
+    inset 1px 1px #bbb,
+    1px 1px white;
+}
+.cofy-projects summary {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 28px;
+  padding: 0 12px;
+  background: #dedee5;
+  border-bottom: 1px solid #858591;
+  box-shadow:
+    inset 1px 1px white,
+    inset -1px -1px #b3b3bd;
+  cursor: pointer;
+  font: 12px var(--p9-font);
+  text-shadow: 1px 1px white;
+  outline-offset: -3px;
+}
+.cofy-projects summary::-webkit-details-marker {
+  display: none;
+}
+.cofy-projects summary::before {
+  content: '';
+  width: 10px;
+  height: 10px;
+  background: #484862;
+  clip-path: polygon(10% 0, 100% 50%, 10% 100%);
+}
+.cofy-projects details[open] summary::before {
+  transform: rotate(90deg);
+}
+.cofy-projects summary span {
+  margin-left: auto;
+  color: #4b4b58;
+}
+.cofy-projects ul {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.cofy-projects li {
+  display: flex;
+  align-items: center;
+  padding-right: 16px;
+}
+.cofy-projects li + li {
+  border-top: 1px solid #d3d3da;
+}
+.cofy-projects li:has(:focus-visible) {
+  background: #ececfc;
+}
+.cofy-link {
+  flex: 1;
+  align-self: stretch;
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  min-width: 0;
+  padding: 10px 16px;
+  color: #202034;
+  text-decoration: none;
+  overflow-wrap: anywhere;
+  outline-offset: -3px;
+}
+.cofy-link strong {
+  font: 14px/20px var(--p9-font);
+}
+.cofy-link svg {
+  width: 32px;
+  height: 32px;
+  flex: none;
+}
+.cofy-link .app-external-arrow {
+  vertical-align: 1px;
+  color: #474788;
+}
+.cofy-description {
+  display: block;
+  margin-top: 2px;
+  font-size: 13px;
+  line-height: 18px;
+  color: #4b4b58;
+  text-wrap: pretty;
+}
+.cofy-source {
+  display: grid;
+  place-items: center;
+  height: 24px;
+  font: 12px var(--p9-font);
+  color: var(--p9-text);
+  text-decoration: none;
+}
+@media (hover: hover) {
+  .cofy-projects summary:hover {
+    background: #e8e8f1;
+  }
+  .cofy-projects li:hover {
+    background: #ececfc;
+  }
+  .cofy-link:hover strong {
+    color: var(--p9-highlight);
+  }
+  .cofy-source:hover {
+    background: white;
+  }
+}
+@media (pointer: coarse) {
+  .cofy-projects summary {
+    min-height: 38px;
+  }
+  .cofy-source {
+    position: relative;
+    height: 30px;
+  }
+  .cofy-source::before {
+    content: '';
+    position: absolute;
+    inset: -8px 0;
+  }
+}
+@container cofy (width < 470px) {
+  .cofy-banner {
+    gap: 10px;
+    padding: 12px 14px;
+  }
+  .cofy-banner svg {
+    width: 48px;
+    height: 48px;
+  }
+  .cofy-banner p {
+    font-size: 12px;
+  }
+  .cofy-projects {
+    margin-block: 10px;
+  }
+  .cofy-projects li {
+    padding-right: 9px;
+  }
+  .cofy-link {
+    padding: 9px;
+    gap: 8px;
+  }
+  .cofy-link strong {
+    font-size: 13px;
+  }
+  .cofy-description {
+    font-size: 12px;
+    line-height: 17px;
+  }
+}
+@container cofy (width < 470px) and (height >= 650px) {
+  .cofy-banner {
+    flex-direction: column;
+    gap: 4px;
+    padding: 16px 12px 6px;
+    text-align: center;
+  }
+  .cofy-banner svg {
+    width: 64px;
+    height: 64px;
+  }
+  .cofy-banner a {
+    margin: 0;
+  }
+}
+@container cofy ((height < 520px) and (width < 470px)) or (height < 430px) {
+  .cofy-banner p {
+    display: none;
+  }
+  .cofy-banner {
+    padding-block: 4px;
+  }
+}
+@container cofy (height < 380px) {
+  .cofy-projects {
+    margin-block: 6px;
+  }
+  .cofy-banner svg {
+    width: 32px;
+    height: 32px;
+  }
+  .cofy-banner h2 {
+    font-size: 16px;
+  }
+  .cofy-link {
+    padding-block: 6px;
+  }
+  .cofy-description {
+    display: none;
+  }
+}

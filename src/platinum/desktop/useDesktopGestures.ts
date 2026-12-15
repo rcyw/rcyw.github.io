@@ -77,7 +77,6 @@ export function useDesktopGestures({
   const [trashHover, setTrashHover] = useState(false);
   const desktopRef = useRef<HTMLDivElement>(null);
   const iconPointerType = useRef('');
-  const releasedTouch = useRef<string | null>(null);
   const lastTouch = useRef<{ id: string; time: number } | null>(null);
   const iconPosition = (icon: DesktopIcon, index: number): Point => {
     const point =
@@ -220,7 +219,6 @@ export function useDesktopGestures({
     if (event.button !== 0 || !event.isPrimary) return;
     event.stopPropagation();
     iconPointerType.current = event.pointerType;
-    releasedTouch.current = null;
     if (event.pointerType !== 'touch') lastTouch.current = null;
     focusDesktop();
     event.currentTarget.focus();
@@ -300,11 +298,9 @@ export function useDesktopGestures({
               now - lastTouch.current.time < 600
             ) {
               lastTouch.current = null;
-              releasedTouch.current = null;
               openIcon(icon);
             } else {
               lastTouch.current = { id: icon.id, time: now };
-              releasedTouch.current = icon.id;
             }
           }
         }
@@ -364,20 +360,11 @@ export function useDesktopGestures({
   };
   const clearTouchTaps = () => {
     lastTouch.current = null;
-    releasedTouch.current = null;
   };
-  const clickIcon = (icon: DesktopIcon, fromKeyboard: boolean) => {
-    if (fromKeyboard) {
-      clearTouchTaps();
-      setSelection([icon.id]);
-      openIcon(icon);
-      return;
-    }
-    // Touch double-taps are already handled directly on pointerup to avoid
-    // dropped or delayed synthetic clicks on mobile browsers.
-    if (releasedTouch.current === icon.id) {
-      releasedTouch.current = null;
-    }
+  const clickIcon = (icon: DesktopIcon) => {
+    clearTouchTaps();
+    setSelection([icon.id]);
+    openIcon(icon);
   };
   const doubleClickIcon = (icon: DesktopIcon) => {
     if (iconPointerType.current !== 'touch') openIcon(icon);

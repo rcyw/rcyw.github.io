@@ -18,6 +18,7 @@ import type {
 } from './platinum';
 import { AboutApp } from './apps/AboutApp';
 import { AppearanceApp } from './apps/AppearanceApp';
+import { CofyApp, COFY_URL } from './apps/cofy-x/CofyApp';
 import { FinderApp } from './apps/FinderApp';
 import { LetterWindow } from './apps/letter/LetterWindow';
 import { NotesApp } from './apps/NotesApp';
@@ -51,7 +52,6 @@ import {
 } from './state/preferences';
 
 const DESK_URL = 'https://me.rcyw.fun/desk/';
-const COFY_URL = 'https://github.com/cofy-x';
 const GITHUB_URL = 'https://github.com/rcyw';
 
 export function App() {
@@ -85,6 +85,15 @@ export function App() {
         minSize: { width: 340, height: 340 },
         windowKey: () => 'welcome',
         component: WelcomeApp,
+      },
+      {
+        id: 'cofy-x',
+        title: 'cofy-x',
+        icon: 'cofy-x',
+        centered: true,
+        defaultSize: { width: 600, height: 518 },
+        minSize: { width: 320, height: 240 },
+        component: CofyApp,
       },
       {
         id: 'terminal',
@@ -166,7 +175,7 @@ export function App() {
         id: 'icon-cofy',
         label: 'cofy-x',
         icon: 'cofy-x',
-        onOpen: () => desktopBridge.openExternal(COFY_URL),
+        appId: 'cofy-x',
       },
       {
         id: 'icon-terminal',

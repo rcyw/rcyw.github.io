@@ -75,9 +75,14 @@ export function DesktopCanvas({
             top: iconPosition(icon, index).y,
           }}
           onPointerDown={(event) => beginIconGesture(event, icon)}
+          onTouchEnd={(event) => {
+            // Pointerup already handles taps. A synthetic click could hit the
+            // newly opened window at the same coordinates as the icon.
+            if (event.cancelable) event.preventDefault();
+          }}
           onClick={(event) => {
             event.currentTarget.focus({ preventScroll: true });
-            clickIcon(icon, event.detail === 0);
+            if (event.detail === 0) clickIcon(icon);
           }}
           onDoubleClick={() => doubleClickIcon(icon)}
           onContextMenu={(event) => {

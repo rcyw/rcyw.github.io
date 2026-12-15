@@ -10,10 +10,9 @@ test('opens Platinum 9 desktop with Wayne intro and independent project links', 
   await expect(
     page.getByRole('link', { name: /Wayne’s Desk/ }),
   ).toHaveAttribute('href', 'https://me.rcyw.fun/desk/');
-  await expect(page.getByRole('link', { name: /cofy-x/ })).toHaveAttribute(
-    'href',
-    'https://github.com/cofy-x',
-  );
+  await expect(
+    page.locator('.welcome-app').getByRole('button', { name: /cofy-x/ }),
+  ).toBeVisible();
   await expect(page.getByRole('link', { name: /@rcyw/ })).toHaveAttribute(
     'href',
     'https://github.com/rcyw',
